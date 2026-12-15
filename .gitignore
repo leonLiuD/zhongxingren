@@ -1,0 +1,10 @@
+# 自检截图与临时产物
+shot-*.png
+desk.png
+mob.png
+.tmp-tool-results/
+# publish.py 产出
+dist/
+# 系统文件
+.DS_Store
+Thumbs.db

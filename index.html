@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星布谷地 · 星旅手册 | 友邻 · 好感 · 菜谱 · 生物</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+/* ===== 基础 ===== */
+*{box-sizing:border-box}
+:root{
+  --bg:#070d20; --bg2:#0f1a3b; --panel:rgba(22,34,66,.72); --panel2:rgba(14,23,46,.78);
+  --line:rgba(146,178,255,.16); --line2:rgba(146,178,255,.30);
+  --ink:#eef3ff; --muted:#9db0d6; --dim:#7b8bb0;
+  --gold:#ffd36b; --mint:#7ee3c1; --pink:#ff9ec7; --violet:#b494ff; --sky:#8fb8ff;
+  --hx:#ffb066; --tf:#7ee3c1; --ns:#8fb8ff; --ps:#ff9ec7;
+  --radius:20px;
+  --shadow:0 20px 50px -24px rgba(0,0,0,.85);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-weight:400; line-height:1.75; letter-spacing:.01em;
+  background:#070d20;
+  position:relative;
+  min-height:100vh;
+}
+.bg{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(1200px 760px at 78% 180px, rgba(102,76,196,.42), transparent 66%),
+    radial-gradient(900px 620px at -8% 120px, rgba(28,129,150,.32), transparent 62%),
+    radial-gradient(900px 700px at 92% 1400px, rgba(196,90,140,.18), transparent 65%),
+    linear-gradient(180deg,#070d20 0%,#0b1533 42%,#081029 100%);
+}
+.bg::after{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.55;
+  background-size:620px 620px; background-repeat:repeat;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 28% 62%, #cfe0ff, transparent 60%),
+    radial-gradient(1.8px 1.8px at 46% 12%, #fff, transparent 60%),
+    radial-gradient(1.1px 1.1px at 63% 44%, #ffe9b8, transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 24%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 70%, #cfe0ff, transparent 60%),
+    radial-gradient(1.7px 1.7px at 34% 86%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 70% 90%, #ffe9b8, transparent 60%),
+    radial-gradient(1px 1px at 6% 76%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 95% 40%, #fff, transparent 60%);
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(255,211,107,.35)}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(18px) saturate(1.2); -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  background:linear-gradient(180deg, rgba(8,14,32,.92), rgba(8,14,32,.62));
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.brand .mark{width:26px;height:26px;border-radius:50%;position:relative;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 30%, #ffe6a8, #ffb84d 45%, #c97a2a 100%);
+  box-shadow:0 0 18px rgba(255,184,77,.55)}
+.brand .mark::after{content:'';position:absolute;inset:-5px -9px;border-radius:50%;border:1.5px solid rgba(255,211,107,.55);transform:rotate(-22deg)}
+.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.22em;color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  color:var(--muted);text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:999px;white-space:nowrap;
+  border:1px solid transparent;transition:.2s;font-weight:500
+}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.nav a.on{color:#12182c;background:linear-gradient(180deg,#ffe7a8,#ffca5e);border-color:rgba(255,255,255,.4);font-weight:700;box-shadow:0 6px 18px -8px rgba(255,202,94,.9)}
+
+/* ===== 通用容器 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1}
+.view{display:none;animation:fade .45s ease both}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 8px}
+h2.sec{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+.sec-lead{color:var(--muted);margin:0 0 26px;max-width:760px;font-size:14.5px}
+.sec-head{padding:52px 0 0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:44px 0}
+
+/* ===== 英雄区 ===== */
+.hero{padding:56px 0 10px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--gold);
+  border:1px solid rgba(255,211,107,.35);background:rgba(255,211,107,.08);padding:6px 12px;border-radius:999px;font-weight:700}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.12;margin:18px 0 14px;font-weight:900;letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#ffe7a8,#ffca5e 40%,#ff9ec7 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15.5px;margin:0 0 26px;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;border-radius:14px;
+  border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.04);transition:.2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(180deg,#ffe7a8,#ffca5e);color:#1a1730;border-color:transparent;box-shadow:0 14px 30px -14px rgba(255,202,94,.9)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;max-width:520px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 10px;background:rgba(255,255,255,.03);text-align:center}
+.stat b{display:block;font-size:22px;font-weight:900;color:var(--gold);line-height:1.2}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+/* 星球插画 */
+.planet-scene{position:relative;height:360px;display:grid;place-items:center}
+.planet{width:250px;height:250px;border-radius:50%;position:relative;
+  background:
+    radial-gradient(circle at 30% 26%, #b6f3d6 0%, #63c7a4 26%, #2f8a86 52%, #1c3f66 76%, #101f3d 100%);
+  box-shadow:0 30px 80px -30px rgba(90,220,190,.55), inset -18px -22px 40px rgba(0,0,0,.55), inset 12px 12px 30px rgba(190,255,235,.28)}
+.planet::before{content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 68% 72%, rgba(255,255,255,.22), transparent 42%),
+  radial-gradient(circle at 22% 62%, rgba(255,236,180,.35), transparent 40%);mix-blend-mode:screen}
+.planet::after{content:'';position:absolute;inset:-16px -46px;border-radius:50%;
+  border:2px solid rgba(255,211,107,.45);transform:rotate(-18deg);box-shadow:0 0 30px rgba(255,211,107,.18)}
+.orb{position:absolute;border-radius:50%;filter:blur(.3px)}
+.orb.o1{width:16px;height:16px;background:#ffd36b;top:26px;right:38px;box-shadow:0 0 24px #ffd36b}
+.orb.o2{width:9px;height:9px;background:#ff9ec7;top:70px;left:6px;box-shadow:0 0 18px #ff9ec7}
+.orb.o3{width:7px;height:7px;background:#8fb8ff;bottom:40px;right:8px;box-shadow:0 0 16px #8fb8ff}
+.orb.o4{width:5px;height:5px;background:#fff;bottom:96px;left:26px;box-shadow:0 0 12px #fff}
+.float-tag{position:absolute;font-size:10.5px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(10,18,40,.8);color:var(--muted);white-space:nowrap}
+.ft1{top:14px;left:-6px}
+.ft2{bottom:52px;left:-14px}
+.ft3{bottom:6px;right:-10px;color:var(--gold);border-color:rgba(255,211,107,.45)}
+
+/* ===== 首页入口卡 ===== */
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+.entry{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;padding:20px 18px;
+  background:linear-gradient(160deg,rgba(34,50,92,.72),rgba(14,23,46,.72));transition:.25s;position:relative;overflow:hidden}
+.entry:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:var(--shadow)}
+.entry .ico{font-size:20px;margin-bottom:8px;display:block}
+.entry h3{margin:0 0 6px;font-size:16.5px}
+.entry p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.entry .arrow{position:absolute;right:16px;bottom:14px;color:var(--dim);transition:.25s}
+.entry:hover .arrow{color:var(--gold);transform:translateX(3px)}
+
+/* ===== 友邻 ===== */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}
+.fbtn{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:13px;transition:.2s}
+.fbtn:hover{color:var(--ink);border-color:var(--line2)}
+.fbtn.on{background:rgba(126,227,193,.14);border-color:rgba(126,227,193,.5);color:#bff8e5;font-weight:700}
+.search{margin-left:auto;min-width:200px;flex:0 1 240px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;color:var(--ink);font-size:13px;font-family:inherit;outline:none;transition:.2s}
+.search:focus{border-color:rgba(255,211,107,.55);box-shadow:0 0 0 3px rgba(255,211,107,.10)}
+.search::placeholder{color:var(--dim)}
+
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.ncard{border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,rgba(30,45,84,.85),rgba(13,21,42,.9));box-shadow:var(--shadow)}
+.ncard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc,#8fb8ff);opacity:.85}
+.ncard[data-sys="禾夏"]{--acc:var(--hx)}
+.ncard[data-sys="塔法"]{--acc:var(--tf)}
+.ncard[data-sys="诺森"]{--acc:var(--ns)}
+.ncard[data-sys="帕沙"]{--acc:var(--ps)}
+.nhead{display:flex;gap:14px;align-items:center}
+.navatar{width:86px;height:86px;flex:0 0 auto;border-radius:16px;overflow:hidden;position:relative;
+  background:radial-gradient(circle at 50% 70%, rgba(255,255,255,.12), rgba(255,255,255,.02) 70%);border:1px solid var(--line)}
+.navatar img{width:100%;height:100%;object-fit:contain;object-position:center 42%;transform:scale(1.05)}
+.nname{font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.nmeta span{border:1px solid var(--line);padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.03)}
+.tag{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;
+  color:#1b1730;background:linear-gradient(180deg,#ffe7a8,#ffca5e)}
+.tag.season{background:linear-gradient(180deg,#cfe6ff,#8fb8ff);color:#101a33}
+.nbio{margin:12px 0 12px;font-size:13px;color:#c4d1ec;line-height:1.72}
+.ngift{display:flex;gap:8px;font-size:12.5px;line-height:1.6;margin-bottom:5px;align-items:flex-start}
+.gl{flex:0 0 34px;font-size:10.5px;text-align:center;border-radius:6px;padding:2px 0;font-weight:700;margin-top:2px}
+.gl.love{color:#2a1d00;background:linear-gradient(180deg,#ffe7a8,#ffca5e)}
+.gl.good{color:#052b23;background:linear-gradient(180deg,#b9f7e2,#7ee3c1)}
+.gl.bad{color:#3a1020;background:linear-gradient(180deg,#ffc9dd,#ff9ec7)}
+.gv{color:#c9d6ef;flex:1}
+.gv.bad{color:#9fb0d6}
+.nperks{margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px}
+.perk{font-size:11.5px;color:#d6e2fa;border:1px solid rgba(255,211,107,.28);background:rgba(255,211,107,.07);
+  padding:3px 9px;border-radius:8px}
+.perk b{color:var(--gold);font-weight:800;margin-right:4px}
+.nsecret{margin-top:10px;font-size:12px;color:var(--muted)}
+.nsecret b{color:var(--pink);font-weight:700}
+
+/* ===== 好感等级 ===== */
+.levelgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.lvcard{border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:linear-gradient(165deg,rgba(30,45,84,.7),rgba(13,21,42,.78));position:relative}
+.lvcard .num{font-size:30px;font-weight:900;line-height:1;color:rgba(255,211,107,.28);position:absolute;right:14px;top:12px}
+.lvcard h4{margin:0 0 2px;font-size:15px}
+.lvcard .stage{font-size:11px;letter-spacing:.14em;color:var(--mint);font-weight:700;margin-bottom:10px;display:block}
+.lvcard ul{margin:0;padding-left:16px;font-size:12.5px;color:#c9d6ef}
+.lvcard li{margin-bottom:5px}
+.lvcard .who{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.whochip{font-size:11px;color:#e6eeff;border:1px solid var(--line2);border-radius:8px;padding:2px 8px;background:rgba(143,184,255,.10)}
+.whochip b{color:var(--sky)}
+
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:linear-gradient(165deg,rgba(26,39,74,.8),rgba(12,19,40,.85));box-shadow:var(--shadow)}
+.panel h3{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:8px}
+.panel h3 span.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.gain{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
+.gain:last-child{border-bottom:0}
+.gain .act{font-weight:700;font-size:13.5px}
+.gain .note{font-size:12px;color:var(--muted)}
+.gain .val{font-weight:900;color:var(--gold);font-size:14px;white-space:nowrap}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:0 0 14px 38px;font-size:13px;color:#cbd8f0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#1a1730;background:linear-gradient(180deg,#ffe7a8,#ffca5e)}
+.steps li b{color:#fff}
+.tips{margin:0;padding:0;list-style:none;font-size:13px;color:#cbd8f0}
+.tips li{padding:8px 0 8px 24px;position:relative;border-bottom:1px dashed var(--line)}
+.tips li:last-child{border-bottom:0}
+.tips li::before{content:'✦';position:absolute;left:0;top:8px;color:var(--mint);font-size:11px}
+.warn{border:1px solid rgba(255,158,199,.35);background:rgba(255,158,199,.07);border-radius:14px;padding:14px 16px;font-size:12.5px;color:#f3d7e4}
+.warn b{color:var(--pink)}
+
+/* ===== 菜谱 ===== */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.rcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(165deg,rgba(28,42,80,.72),rgba(12,19,40,.82));transition:.2s}
+.rcard:hover{border-color:var(--line2);transform:translateY(-2px)}
+.rtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rname{font-size:14.5px;font-weight:800;line-height:1.4}
+.rstr{display:inline-flex;align-items:baseline;gap:2px;font-weight:900;color:var(--gold);font-size:14px;white-space:nowrap;flex:0 0 auto}
+.rstr small{font-size:9.5px;color:var(--dim);font-weight:500}
+.rmeta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
+.badge{font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.badge.tool{color:#dbe7ff;background:rgba(143,184,255,.12);border-color:rgba(143,184,255,.3)}
+.badge.lv{color:#ffe9b8}
+.badge.cat{font-weight:700}
+.cat-简单{color:#bff8e5;background:rgba(126,227,193,.12);border-color:rgba(126,227,193,.3)}
+.cat-招牌{color:#cfe0ff;background:rgba(143,184,255,.12);border-color:rgba(143,184,255,.3)}
+.cat-宴客{color:#ffd9b8;background:rgba(255,176,102,.12);border-color:rgba(255,176,102,.3)}
+.cat-秘方{color:#ffd0e2;background:rgba(255,158,199,.12);border-color:rgba(255,158,199,.3)}
+.cat-奇迹{color:#1f1900;background:linear-gradient(180deg,#ffe7a8,#ffca5e);border-color:transparent}
+.cat-神秘{color:#cfd8ea;background:rgba(168,182,214,.14);border-color:rgba(168,182,214,.3)}
+.ring{font-size:12px;color:#c3d1ea;line-height:1.6}
+.buff{display:inline-block;font-size:10.5px;margin-top:6px;padding:2px 8px;border-radius:999px;
+  color:#bff8e5;border:1px solid rgba(126,227,193,.32);background:rgba(126,227,193,.08)}
+.rsrc{font-size:11px;color:var(--pink);margin-top:6px}
+.count{font-size:12px;color:var(--dim);margin:0 0 14px}
+.empty{border:1px dashed var(--line2);border-radius:16px;padding:36px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+
+/* 图片缩略与品质染色 */
+.rthumb{width:46px;height:46px;flex:0 0 46px;border-radius:12px;object-fit:contain;
+  background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.10),rgba(255,255,255,.01) 70%);border:1px solid var(--line)}
+.rthumb.noimg{display:grid;place-items:center;color:var(--dim);font-size:15px}
+.rhead{flex:1;min-width:0}
+.rtop{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.rname{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.35}
+.rmeta{margin:0 0 8px}
+.chead{display:flex;gap:10px;align-items:center;margin-bottom:2px}
+.cthumb{width:56px;height:56px;flex:0 0 56px;border-radius:14px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.10),rgba(255,255,255,.01) 72%);border:1px solid var(--line)}
+.cthumb img{width:100%;height:100%;object-fit:contain}
+.cthumb .noimg{color:rgba(255,211,107,.55);font-size:18px}
+.cmain{flex:1;min-width:0}
+.ccond{margin:6px 0 6px}
+.chead .cname{font-size:14px}
+em.q-prem{font-style:normal;font-weight:800;color:#c4a2ff;text-shadow:0 0 10px rgba(180,148,255,.35)}
+em.q-top{font-style:normal;font-weight:800;color:#ffd36b;text-shadow:0 0 10px rgba(255,211,107,.30)}
+.qlegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 14px;font-size:11.5px;color:var(--muted)}
+.qlabel{letter-spacing:.1em;color:var(--dim)}
+.qchip{font-family:inherit;cursor:pointer;font-size:10.5px;padding:3px 9px;border-radius:5px;border:1px solid var(--line);color:#cfdaee;background:rgba(255,255,255,.05);transition:.18s}
+.qchip:hover{color:#fff;border-color:var(--line2)}
+.qchip.on{border-color:rgba(126,227,193,.6);background:rgba(126,227,193,.16);color:#c6fbe8;font-weight:700}
+.qchip.qn.on{border-color:rgba(232,240,255,.65);background:rgba(232,240,255,.18);color:#fff}
+.qchip.qp.on{border-color:rgba(180,148,255,.75);background:rgba(180,148,255,.26);color:#e6dcff}
+.qchip.qt.on{border-color:transparent;background:linear-gradient(180deg,#ffe7a8,#ffca5e);color:#2a1d00}
+.qdot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;flex:0 0 auto}
+.qdot-白{background:#e8f0ff;box-shadow:0 0 8px rgba(232,240,255,.5)}
+.qdot-紫{background:#b494ff;box-shadow:0 0 8px rgba(180,148,255,.7)}
+.qdot-金{background:#ffd36b;box-shadow:0 0 8px rgba(255,211,107,.8)}
+.qdot-特殊{background:#6d7c9c}
+.qchip.qp{color:#e0d2ff;background:rgba(180,148,255,.18);border-color:rgba(180,148,255,.45);font-weight:700}
+.qchip.qt{color:#2a1d00;background:linear-gradient(180deg,#ffe7a8,#ffca5e);border-color:transparent;font-weight:800}
+.qhint{color:var(--dim);margin-left:4px}
+
+/* ===== 生物 ===== */
+.mech{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:22px}
+.mechcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.03)}
+.mechcard h4{margin:0 0 6px;font-size:13px;color:var(--gold)}
+.mechcard p{margin:0;font-size:12px;color:var(--muted);line-height:1.65}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ccard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(165deg,rgba(26,39,74,.66),rgba(12,19,40,.8))}
+.cname{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cname .q{font-size:10px;font-weight:700;padding:1px 7px;border-radius:5px}
+.q-白{color:#e8f0ff;background:rgba(215,227,247,.16);border:1px solid rgba(215,227,247,.35)}
+.q-紫{color:#dcc9ff;background:rgba(180,148,255,.16);border:1px solid rgba(180,148,255,.4)}
+.q-金{color:#2a1d00;background:linear-gradient(180deg,#ffe7a8,#ffca5e);border:1px solid transparent}
+.ctype{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.ccond{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 6px}
+.ccond span{font-size:10.5px;color:#b9c8e6;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.cdesc{margin:0;font-size:11.5px;color:var(--muted);line-height:1.6}
+.cdesc.none{color:var(--dim);font-style:italic}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;position:relative;z-index:1}
+.fin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:11.5px;color:var(--dim);line-height:1.8}
+.fin b{color:var(--muted);font-weight:700}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:34px}
+  .planet-scene{height:300px;order:-1;transform:scale(.9)}
+  .two{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(4,1fr);max-width:none}
+  .nav a{padding:6px 10px;font-size:12.5px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px 60px}
+  .topbar-in{padding:10px 14px 8px;gap:8px;flex-wrap:wrap}
+  .brand{font-size:13px}
+  .brand small{display:none}
+  .nav{width:100%;margin-left:0;justify-content:space-between;overflow:visible;gap:0}
+  .nav a{padding:5px 7px;font-size:11.5px;letter-spacing:0}
+  .float-tag{font-size:9.5px;padding:3px 8px}
+  .ft1{left:2px}.ft2{left:0}
+  .ngrid{grid-template-columns:1fr}
+  .navatar{width:72px;height:72px}
+  .search{margin-left:0;flex:1 1 100%}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .gain{grid-template-columns:78px 1fr;row-gap:2px}
+  .gain .val{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark"></span><span>星布谷地 · 星旅手册<small>PETIT PLANET HANDBOOK</small></span></div>
+    <nav class="nav" id="nav">
+      <a href="#home" data-view="home" class="on">概览</a>
+      <a href="#neighbors" data-view="neighbors">友邻图鉴</a>
+      <a href="#bond" data-view="bond">好感等级</a>
+      <a href="#recipes" data-view="recipes">菜谱配方</a>
+      <a href="#creatures" data-view="creatures">生物图鉴</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== 视图：概览 ===== -->
+  <section class="view on" id="view-home">
+    <div class="hero">
+      <div>
+        <span class="kicker">✦ 公测 1.0 · 星旅笔记</span>
+        <h1>把星球的<em>人和味</em><br>都收进一本手册</h1>
+        <p>12 位毛茸茸友邻的人设、礼物口味与 8 级亲密度解锁；一锅一炉的菜谱配方；还有 300 多种生物的出没条件。想查谁、想做什么菜，直接翻这一页。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#neighbors">先看友邻 →</a>
+          <a class="btn" href="#recipes">翻菜谱</a>
+          <a class="btn" href="#creatures">查生物</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="stat-n">12</b><span>位友邻</span></div>
+          <div class="stat"><b>8</b><span>级亲密度</span></div>
+          <div class="stat"><b id="stat-r">160</b><span>道菜谱</span></div>
+          <div class="stat"><b id="stat-c">80</b><span>种生物</span></div>
+        </div>
+      </div>
+      <div class="planet-scene">
+        <div class="planet"></div>
+        <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
+        <span class="float-tag ft1">禾夏 · 塔法 · 诺森 · 帕沙</span>
+        <span class="float-tag ft2">闲聊 / 送礼 / 委托</span>
+        <span class="float-tag ft3">✦ 居谷地，见繁星</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec-head" style="padding-top:0">
+      <p class="eyebrow">Start Here</p>
+      <h2 class="sec">四个入口</h2>
+      <p class="sec-lead">按你此刻要做的事选一个：认人、刷好感、开火做饭、还是出门抓生物。</p>
+    </div>
+
+    <div class="entry-grid">
+      <a class="entry" href="#neighbors">
+        <span class="ico">🦊</span>
+        <h3>友邻图鉴</h3>
+        <p>12 位友邻的出身星系、生日、职业、性格，以及「挚爱 / 不错 / 避雷」三档礼物口味。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#bond">
+        <span class="ico">💛</span>
+        <h3>好感等级</h3>
+        <p>每天 5 分钟的好感流程、1–8 级解锁表、入住五步，以及最容易踩的四个坑。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#recipes">
+        <span class="ico">🍲</span>
+        <h3>菜谱配方</h3>
+        <p>煮锅 / 烤箱 / 榨汁机三把厨具，按厨具、品级、食材检索，附力气与临时增益。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#creatures">
+        <span class="ico">🐟</span>
+        <h3>生物图鉴</h3>
+        <p>鱼类、陆地生物、海岸生物怎么抓、什么天气出、哪些是金色与限定。</p>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="two">
+      <div class="panel">
+        <h3><span class="dot"></span>这本手册怎么用</h3>
+        <ul class="tips">
+          <li>查某位友邻能不能送、送什么：去「友邻图鉴」，用顶部星系按钮或搜索框定位。</li>
+          <li>想今天就把好感拉满：去「好感等级」，照每日流程走一遍，再按对方挚爱礼物挑一件。</li>
+          <li>做饭前先想清楚今天要干什么：砍树挖矿带「大力敲伐」，浇地施肥带「大力播洒」，赶海捕虫带「轻盈潜行」。</li>
+          <li>抓生物卡住了：先核对出没地、季节、时段、天气四个条件，缺一个就白等。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>先记住这三件事</h3>
+        <ul class="tips">
+          <li><b>送错不扣分</b>：反感礼物只会原路退回，不掉好感，放心试。</li>
+          <li><b>自制加 50%</b>：自己做的料理、家具送给对应友邻，比送原材料划算。</li>
+          <li><b>限定会走</b>：鹤玉、绵朵莉、热贝尔是沐雪季限定，季末前必须完成两次相遇并把亲密度提到 2 级，否则无法再邀请入住。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：友邻 ===== -->
+  <section class="view" id="view-neighbors">
+    <div class="sec-head">
+      <p class="eyebrow">Neighbors</p>
+      <h2 class="sec">友邻图鉴 · 12 位</h2>
+      <p class="sec-lead">按星系筛选，或直接搜名字、职业、礼物。每位友邻都有独立的性格、口癖和行为树，亲密度越高，能解锁的专属玩法越多。</p>
+    </div>
+    <div class="filters" id="neighbor-filters">
+      <button class="fbtn on" data-sys="全部">全部 12</button>
+      <button class="fbtn" data-sys="禾夏">禾夏</button>
+      <button class="fbtn" data-sys="塔法">塔法</button>
+      <button class="fbtn" data-sys="诺森">诺森</button>
+      <button class="fbtn" data-sys="帕沙">帕沙</button>
+      <input class="search" id="neighbor-search" type="search" placeholder="搜名字 / 职业 / 礼物…" />
+    </div>
+    <div class="ngrid" id="neighbor-grid"></div>
+
+    <div class="divider"></div>
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>还有 5 位「不是友邻」的常驻角色</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.9">
+        这几位负责星球上的商店与设施，<b style="color:#fff">没有亲密度，也不会入住</b>：<b style="color:#fff">格连</b>（店长，卖种子与试衣）、<b style="color:#fff">莫白</b>（生活协调员，安排友邻定居）、<b style="color:#fff">墨尔斯</b>（万象馆馆长，图鉴与捐赠）、<b style="color:#fff">鹊可</b>（主播）、<b style="color:#fff">艾莎莎尼</b>（星海飞车手）。另有咖啡馆老板娘<b style="color:#fff">娜洛</b>，由大模型驱动，会记住你送过的礼物和聊过的事。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：好感等级 ===== -->
+  <section class="view" id="view-bond">
+    <div class="sec-head">
+      <p class="eyebrow">Bond</p>
+      <h2 class="sec">好感（亲密度）怎么升</h2>
+      <p class="sec-lead">核心只有一句话：把每天限次的三件事做满，再按对方口味送一件自制礼物。所有操作都是「每日首次生效」，重复做不再加。</p>
+    </div>
+
+    <div class="two" style="margin-bottom:18px">
+      <div class="panel">
+        <h3><span class="dot"></span>每日好感清单</h3>
+        <div class="gain"><span class="act">闲聊</span><span class="note">每天第一次主动对话</span><span class="val">+2</span></div>
+        <div class="gain"><span class="act">委托</span><span class="note">对话选「我可以帮你做什么？」</span><span class="val">+4~5</span></div>
+        <div class="gain"><span class="act">送礼</span><span class="note">挚爱 +3，普通好感 +1~2</span><span class="val">+1~3</span></div>
+        <div class="gain"><span class="act">礼物包装</span><span class="note">星意礼物纸 = 杂草 ×10 + 碎木 ×1</span><span class="val">最高 +4</span></div>
+        <div class="gain"><span class="act">自制礼物</span><span class="note">自己做的料理 / 家具额外加成</span><span class="val">+50%</span></div>
+        <div class="gain"><span class="act">聚餐</span><span class="note">每周可请 2 次</span><span class="val">+1</span></div>
+        <div class="gain"><span class="act">随机任务</span><span class="note">备忘录冒红叹号时先做它</span><span class="val">额外</span></div>
+        <div class="gain"><span class="act">一次性互动</span><span class="note">小栖地、米友家装等首次完成</span><span class="val">一次性</span></div>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>每天 5 分钟的固定流程</h3>
+        <ol class="steps">
+          <li><b>挨个闲聊</b>：把住在星球上的友邻都点一遍，每人 +2。</li>
+          <li><b>顺手送礼</b>：挑一件对方挚爱的东西，最好是自己做的，包上星意礼物纸。</li>
+          <li><b>接一个委托</b>：完成「我可以帮你做什么？」的小任务，再 +4~5。</li>
+          <li><b>看备忘录</b>：有红叹号就优先处理，属于额外好感来源。</li>
+        </ol>
+        <div class="warn" style="margin-top:14px"><b>省材料小技巧</b>：同一种礼物可以重复送、不掉好感，所以锁定每位友邻的一两道挚爱料理集中送，比每次杂送省一大截材料。</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>亲密度 1–8 级解锁表</h3>
+      <div class="levelgrid" id="level-grid"></div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--violet);box-shadow:0 0 12px var(--violet)"></span>邀请入住的五步</h3>
+        <ol class="steps">
+          <li><b>星海相遇</b>：星海旅行时在别的星屿与友邻对话，这是唯一入口。</li>
+          <li><b>星湾邀请</b>：回自己星球，在星湾界面发出「邀请拜访」。</li>
+          <li><b>完成友邻任务</b>：来访期间会提小任务，做完才推进关系。</li>
+          <li><b>亲密度到 3 级</b>：再对话一次，触发入住前置。</li>
+          <li><b>找莫白定居</b>：由星球干事莫白安排，之后常驻你的星球。</li>
+        </ol>
+        <p style="font-size:12px;color:var(--muted);margin:10px 0 0">入住还要满足：同一友邻至少两次相遇、露卡树达到对应等级、星球留有空位。初始伙伴（禾夏的伊佐奇 / 塔法的萨飞里）跳过前面几步直接随行。</p>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>四个最容易踩的坑</h3>
+        <ul class="tips">
+          <li><b>星屿不停船</b>：星海遇到挂着友邻图标的星屿必须停船对话，错过之后该岛可能永久消失。</li>
+          <li><b>限定友邻会走</b>：鹤玉、绵朵莉、热贝尔是沐雪季限定，季末前没到「两次相遇 + 亲密度 2 级」，之后就邀不进来了。</li>
+          <li><b>友邻不干活</b>：协助浇水要在稻草人处开启开关，很多「为什么不帮我浇水」都是这里没开。</li>
+          <li><b>任务没做完</b>：友邻站在门口不进屋，通常是当前友邻任务还没完成，先做任务再对话。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--tf);box-shadow:0 0 12px var(--tf)"></span>顺带一提：星球侧的等级门槛</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.9">
+        友邻能住几位，取决于<b style="color:#fff">露卡树</b>等级——它同时决定地块数量、可去区域、友邻容量和天气系统。社群整理的节点是：<b style="color:#fff">2 级</b>开种植、<b style="color:#fff">9 级</b>开天气、<b style="color:#fff">13 级</b>开高山、<b style="color:#fff">17 级</b>可住第四位友邻，其余等级大多是「耕地 +4」。三测上限 40 级，公测数值以游戏内为准；升级靠日常行为产出的露卡活力，加上完成「主要备忘」拿到的露卡瓶。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：菜谱 ===== -->
+  <section class="view" id="view-recipes">
+    <div class="sec-head">
+      <p class="eyebrow">Recipes</p>
+      <h2 class="sec">菜谱配方 · 三把厨具</h2>
+      <p class="sec-lead">煮锅、烤箱、榨汁机。先想清楚今天要干什么，再按增益挑菜；同一道菜用高阶食材不会额外加成，低星材料就够。</p>
+    </div>
+
+    <div class="mech">
+      <div class="mechcard"><h4>增益怎么选</h4><p>砍树挖矿 → 大力敲伐；浇地施肥 → 大力播洒；钓鱼 → 钓鱼之力；赶海捕虫 → 轻盈潜行；开垦移植 → 快速翻土。</p></div>
+      <div class="mechcard"><h4>食材常识</h4><p>高阶食材可以做低阶菜谱；反过来高星食材做低阶菜没有额外加成，别浪费好货。</p></div>
+      <div class="mechcard"><h4>失败不是 Bug</h4><p>乱搭食材会做出「神秘的菜 / 茶 / 果汁 / 烘焙」，只回 +10 力气，属正常产物。</p></div>
+      <div class="mechcard"><h4>秘方从哪来</h4><p>友邻在灶台前头上冒气泡时去搭话，事件结束有概率送秘制菜谱，例如鹤玉给地三鲜、热贝尔给轰炸大菇肉。</p></div>
+    </div>
+
+    <div class="filters" id="recipe-tool-filters">
+      <button class="fbtn on" data-tool="全部">全部厨具</button>
+      <button class="fbtn" data-tool="煮锅">煮锅</button>
+      <button class="fbtn" data-tool="烤箱">烤箱</button>
+      <button class="fbtn" data-tool="榨汁机">榨汁机</button>
+    </div>
+    <div class="filters" id="recipe-cat-filters">
+      <button class="fbtn on" data-cat="全部">全部品级</button>
+      <button class="fbtn" data-cat="简单">简单菜</button>
+      <button class="fbtn" data-cat="招牌">招牌菜</button>
+      <button class="fbtn" data-cat="宴客">宴客菜</button>
+      <button class="fbtn" data-cat="秘方">秘方</button>
+      <button class="fbtn" data-cat="奇迹">奇迹盛宴</button>
+      <button class="fbtn" data-cat="神秘">神秘的菜</button>
+      <input class="search" id="recipe-search" type="search" placeholder="搜菜名 / 食材，如「龙虾」" />
+    </div>
+
+    <div class="qlegend" id="recipe-quality-filters">
+      <span class="qlabel">食材品质</span>
+      <button class="qchip on" data-q="全部">全部</button>
+      <button class="qchip qn" data-q="白">白色</button>
+      <button class="qchip qp" data-q="紫">紫色</button>
+      <button class="qchip qt" data-q="金">金色</button>
+      <span class="qhint">名称后标（紫色）的为特优食材，标（金色）的为顶级食材；奇迹盛宴与神秘的菜为自由烹饪，不计入三档。</span>
+    </div>
+    <p class="count" id="recipe-count"></p>
+    <div class="rgrid" id="recipe-grid"></div>
+
+    <div class="divider"></div>
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>杂项：奇迹盛宴 & 神秘的菜</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.9">
+        烹饪等级到 <b style="color:#fff">Lv.4</b> 后，做对应类型（炖菜 / 烧烤 / 主食 / 炒菜 / 甜点 / 汤羹 / 炸物 / 饮品）时有概率变成<b style="color:var(--gold)">奇迹盛宴</b>，固定 +180 力气，是全游戏最顶的一档。什锦系列（砂锅 / 饮 / 烧烤）属于自由烹饪产物：放进不属于任何菜谱的组合就会出，食材品质决定成品档位（家常 / 珍稀 / 梦幻）。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：生物 ===== -->
+  <section class="view" id="view-creatures">
+    <div class="sec-head">
+      <p class="eyebrow">Creatures</p>
+      <h2 class="sec">生物图鉴 · 怎么抓、在哪抓</h2>
+      <p class="sec-lead">图鉴里约 335 条：鱼类约 149、陆地生物约 101、海岸生物约 85（早期快照为 298 条，后续条目只进详情页）。每种生物都有固定的地区、出没地、季节、时段与天气。</p>
+    </div>
+
+    <div class="mech">
+      <div class="mechcard"><h4>三种工具</h4><p>鱼用<b style="color:#fff">鱼竿</b>钓、昆虫用<b style="color:#fff">捕虫网</b>抓、岸栖生物用<b style="color:#fff">贝类夹</b>夹，工具不对抓不到。</p></div>
+      <div class="mechcard"><h4>品质阶梯</h4><p>白色 → 紫色 → 金色，另有极难遇见的<b style="color:#fff">焕彩个体</b>；颜色越高，出没条件越苛刻。</p></div>
+      <div class="mechcard"><h4>四个条件</h4><p>地区 + 出没地 + 季节 + 时段，再叠加天气。缺任意一个，等再久也不会刷。</p></div>
+      <div class="mechcard"><h4>天气怎么开</h4><p>雨天 / 雪天生物需要天气系统，随露卡树等级解锁（三测口径 9 级，部分攻略记 5 级）。</p></div>
+      <div class="mechcard"><h4>沐雪季限定</h4><p>禾夏 H84 区共 48 种限定生物，集齐可得家具「万象之书」与称号「风雪无阻的探索者」。</p></div>
+      <div class="mechcard"><h4>去哪交图鉴</h4><p>万象馆馆长墨尔斯负责图鉴与捐赠；金色与焕彩个体优先留一只，别急着全卖。</p></div>
+    </div>
+
+    <div class="filters" id="creature-type-filters">
+      <button class="fbtn on" data-type="全部">全部</button>
+      <button class="fbtn" data-type="水生">鱼类</button>
+      <button class="fbtn" data-type="陆地">陆地生物</button>
+      <button class="fbtn" data-type="海岸">海岸生物</button>
+    </div>
+    <div class="filters" id="creature-quality-filters">
+      <button class="fbtn on" data-q="全部">全部品质</button>
+      <button class="fbtn" data-q="白">白色</button>
+      <button class="fbtn" data-q="紫">紫色</button>
+      <button class="fbtn" data-q="金">金色</button>
+      <input class="search" id="creature-search" type="search" placeholder="搜名称 / 出没地，如「瀑布」" />
+    </div>
+
+    <p class="count" id="creature-count"></p>
+    <div class="cgrid" id="creature-grid"></div>
+
+    <div class="divider"></div>
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>稀有目标速记</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.9">
+        <b style="color:var(--gold)">金色鱼</b>：鳇鱼（禾夏 · 平原湖泊）、巨骨舌鱼（塔法 · 河流）、鳄雀鳝（全地区 · 山地湖泊），三种都在冬季更活跃。
+        <b style="color:var(--violet)">紫色鱼</b>：樱鳟（瀑布下）、翡翠斑马鱼（河流）、闪光银板（仅塔法 · 河流）。
+        <b style="color:var(--gold)">金色虫</b>：兰花螳螂（禾夏 · 花朵附近）、光明女神闪蝶（塔法 · 空中）、长尾大蚕蛾（夜晚 · 树干）。
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="fin">
+    <div><b>星布谷地 · 星旅手册</b><br>非官方资料整理，数据基于公测 1.0 与社区实测，最后更新 2026-12-13。</div>
+    <div style="text-align:right">数值与文案可能随版本调整，一切以游戏内为准。<br>参考：米游社 / BWiki / StarNook / PlanetTender 等社区资料。</div>
+  </div>
+</footer>
+
+<script src="data/levels.js"></script>
+<script src="data/neighbors.js"></script>
+<script src="data/recipes.js"></script>
+<script src="data/creatures.js"></script>
+<script>
+/* =========================================================
+   数据层
+   ========================================================= */
+const CDN_MAP = window.CDN_MAP || {};               // 发布版由 build/publish.py 注入 CDN 图链
+const ASSET = p => CDN_MAP[p] || ('assets/xbgd/' + p);
+/* 菜谱：[名称, 品级, 厨具, 烹饪等级, 配方, 力气, 增益, 来源] */
+/* 生物：[名称, 类别, 品质, 地区, 出没地, 季节, 时间, 天气, 描述] */
+
+/* =========================================================
+   视图路由
+   ========================================================= */
+const views = ['home','neighbors','bond','recipes','creatures'];
+function route(){
+  let id = (location.hash || '#home').replace('#','');
+  if(!views.includes(id)) id = 'home';
+  views.forEach(v=>{
+    document.getElementById('view-'+v).classList.toggle('on', v===id);
+  });
+  document.querySelectorAll('#nav a').forEach(a=>{
+    a.classList.toggle('on', a.dataset.view===id);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange', route);
+
+/* =========================================================
+   友邻
+   ========================================================= */
+const nState = {sys:'全部', q:''};
+function renderNeighbors(){
+  const grid = document.getElementById('neighbor-grid');
+  const q = nState.q.trim();
+  const list = NEIGHBORS.filter(p=>{
+    const okSys = nState.sys==='全部' || p.sys===nState.sys;
+    const hay = [p.n,p.sys,p.job,p.bio,...p.best,...p.good].join(' ');
+    const okQ = !q || hay.toLowerCase().includes(q.toLowerCase());
+    return okSys && okQ;
+  });
+  grid.innerHTML = list.map(p=>`
+    <article class="ncard" data-sys="${p.sys}">
+      <div class="nhead">
+        <div class="navatar"><img src="${ASSET(AV[p.key])}" alt="${p.n}" loading="lazy"></div>
+        <div>
+          <div class="nname"><span>${p.n}</span>${p.tag?`<em class="tag ${p.tag.includes('限定')?'season':''}">${p.tag}</em>`:''}</div>
+          <div class="nmeta"><span>${p.sys}</span><span>${p.bd}</span><span>${p.job}</span></div>
+        </div>
+      </div>
+      <p class="nbio">${p.bio}</p>
+      <div class="ngift"><span class="gl love">挚爱</span><span class="gv">${p.best.join(' · ')}</span></div>
+      <div class="ngift"><span class="gl good">不错</span><span class="gv">${p.good.join(' · ')}</span></div>
+      <div class="ngift"><span class="gl bad">避雷</span><span class="gv bad">${p.bad.join(' · ')}</span></div>
+      <div class="nperks">${p.perks.map(k=>`<span class="perk"><b>${k[0]}</b>${k[1]}</span>`).join('')}</div>
+      <p class="nsecret">秘制菜谱：<b>${p.secret}</b></p>
+    </article>
+  `).join('') || `<div class="empty">没有匹配的友邻，换个关键词试试。</div>`;
+}
+document.querySelectorAll('#neighbor-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    nState.sys = b.dataset.sys;
+    document.querySelectorAll('#neighbor-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderNeighbors();
+  });
+});
+document.getElementById('neighbor-search').addEventListener('input', e=>{
+  nState.q = e.target.value; renderNeighbors();
+});
+
+/* =========================================================
+   等级表
+   ========================================================= */
+document.getElementById('level-grid').innerHTML = LEVELS.map(l=>`
+  <div class="lvcard">
+    <span class="num">${String(l.lv).padStart(2,'0')}</span>
+    <h4>${l.name}</h4>
+    <span class="stage">Lv.${l.lv}</span>
+    <ul>${l.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    ${l.who.length?`<div class="who">${l.who.map(w=>`<span class="whochip"><b>${w[0]}</b> ${w[1]}</span>`).join('')}</div>`:''}
+  </div>
+`).join('');
+
+/* =========================================================
+   菜谱
+   ========================================================= */
+const qname = t => String(t).split(' + ').map(seg=>{
+  let m = seg.match(/^(.*?)（(特优|顶级)）(.*)$/);
+  if(m) return `<em class="q-${m[2]==='特优'?'prem':'top'}">${m[1]}（${m[2]==='特优'?'紫色':'金色'}）</em>${m[3]}`;
+  m = seg.match(/^(特优|顶级)(.+)$/);
+  if(m) return `<em class="q-${m[1]==='特优'?'prem':'top'}">${m[2]}（${m[1]==='特优'?'紫色':'金色'}）</em>`;
+  return seg;
+}).join(' + ');
+const rQual = r => r[4].indexOf('无固定食材')>-1 ? '特殊' : (r[4].indexOf('顶级')>-1 ? '金' : (r[4].indexOf('特优')>-1 ? '紫' : '白'));
+const rState = {tool:'全部', cat:'全部', q:'', quality:'全部'};
+function renderRecipes(){
+  const grid = document.getElementById('recipe-grid');
+  const q = rState.q.trim().toLowerCase();
+  const list = RECIPES.filter(r=>{
+    const okT = rState.tool==='全部' || r[2]===rState.tool;
+    const okC = rState.cat==='全部' || r[1]===rState.cat;
+    const okQ = !q || (r[0]+r[4]+(r[7]||'')).toLowerCase().includes(q);
+    const okQual = rState.quality==='全部' || rQual(r)===rState.quality;
+    return okT && okC && okQ && okQual;
+  });
+  const qnameTxt = rState.quality==='全部'?'':` · ${rState.quality==='白'?'白色':(rState.quality==='紫'?'紫色':'金色')}食材`;
+  document.getElementById('recipe-count').textContent = `共 ${list.length} 道 · 当前筛选：${rState.tool} / ${rState.cat==='全部'?'全部品级':rState.cat+'菜'}${qnameTxt}`;
+  grid.innerHTML = list.map(r=>`
+    <article class="rcard">
+      <div class="rtop">
+        ${DISH_IMG[r[0]]?`<img class="rthumb" src="${ASSET(DISH_IMG[r[0]])}" alt="${r[0]}" loading="lazy">`:`<span class="rthumb noimg">?</span>`}
+        <span class="rname">${r[0]}</span>
+        <span class="rstr">+${r[5]}<small>力气</small></span>
+      </div>
+      <div class="rmeta">
+        <span class="qdot qdot-${rQual(r)}"></span>
+        <span class="badge cat cat-${r[1]}">${r[1]==='奇迹'?'奇迹盛宴':(r[1]==='神秘'?'神秘的菜':r[1]+'菜')}</span>
+        <span class="badge tool">${r[2]}</span>
+        <span class="badge lv">烹饪 ${r[3] === '—' ? '—' : r[3]+' 级'}</span>
+      </div>
+      <p class="ring">${qname(r[4])}</p>
+      ${r[6]?`<span class="buff">${r[6]}</span>`:''}
+      ${r[7]?`<p class="rsrc">来源：${r[7]}</p>`:''}
+    </article>
+  `).join('') || `<div class="empty">没有找到这道菜，试试搜食材名，比如「龙虾」「蘑菇」。</div>`;
+}
+document.querySelectorAll('#recipe-tool-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    rState.tool = b.dataset.tool;
+    document.querySelectorAll('#recipe-tool-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderRecipes();
+  });
+});
+document.querySelectorAll('#recipe-cat-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    rState.cat = b.dataset.cat;
+    document.querySelectorAll('#recipe-cat-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderRecipes();
+  });
+});
+document.querySelectorAll('#recipe-quality-filters .qchip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    rState.quality = b.dataset.q;
+    document.querySelectorAll('#recipe-quality-filters .qchip').forEach(x=>x.classList.toggle('on', x===b));
+    renderRecipes();
+  });
+});
+document.getElementById('recipe-search').addEventListener('input', e=>{
+  rState.q = e.target.value; renderRecipes();
+});
+/* 品质数量统计 */
+(function(){
+  const cnt = {'全部':RECIPES.length,'白':0,'紫':0,'金':0,'特殊':0};
+  RECIPES.forEach(r=>cnt[rQual(r)]++);
+  document.querySelectorAll('#recipe-quality-filters .qchip').forEach(b=>{
+    const k=b.dataset.q;
+    b.textContent = (k==='全部'?'':(k==='白'?'白色':(k==='紫'?'紫色':'金色'))+' ') + cnt[k];
+    if(k==='全部') b.textContent = '全部 '+cnt[k];
+  });
+})();
+
+/* =========================================================
+   生物
+   ========================================================= */
+const cState = {type:'全部', q:'', quality:'全部'};
+function renderCreatures(){
+  const grid = document.getElementById('creature-grid');
+  const q = cState.q.trim().toLowerCase();
+  const list = CREATURES.filter(c=>{
+    const okT = cState.type==='全部' || c[1]===cState.type;
+    const okQ_ = cState.quality==='全部' || c[2]===cState.quality;
+    const okQ = !q || (c[0]+c[3]+c[4]).toLowerCase().includes(q);
+    return okT && okQ_ && okQ;
+  });
+  document.getElementById('creature-count').textContent = `共 ${list.length} 条 · 图鉴全量约 335 种，此处收录常见与稀有代表`;
+  grid.innerHTML = list.map(c=>`
+    <article class="ccard">
+      <div class="chead">
+        <div class="cthumb">${CR_IMG[c[0]]?`<img src="${ASSET(CR_IMG[c[0]])}" alt="${c[0]}" loading="lazy">`:'<span class="noimg">✦</span>'}</div>
+        <div class="cmain">
+          <div class="cname">
+            <span>${c[0]}</span>
+            <span class="q q-${c[2]}">${c[2]}色</span>
+            <span class="ctype">${c[1]==='水生'?'鱼类':c[1]+'生物'}</span>
+          </div>
+        </div>
+      </div>
+      <div class="ccond">
+        <span>${c[3]}</span><span>${c[4]}</span><span>${c[5]}</span><span>${c[6]}</span><span>${c[7]}</span>
+      </div>
+      <p class="cdesc">${c[8]}</p>
+    </article>
+  `).join('') || `<div class="empty">没有匹配的生物，换个出没地试试，比如「瀑布」「潮汐带」。</div>`;
+}
+document.querySelectorAll('#creature-type-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    cState.type = b.dataset.type;
+    document.querySelectorAll('#creature-type-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderCreatures();
+  });
+});
+document.querySelectorAll('#creature-quality-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    cState.quality = b.dataset.q;
+    document.querySelectorAll('#creature-quality-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderCreatures();
+  });
+});
+document.getElementById('creature-search').addEventListener('input', e=>{
+  cState.q = e.target.value; renderCreatures();
+});
+
+/* =========================================================
+   初始化
+   ========================================================= */
+document.getElementById('stat-n').textContent = NEIGHBORS.length;
+document.getElementById('stat-r').textContent = RECIPES.length;
+document.getElementById('stat-c').textContent = CREATURES.length;
+renderNeighbors();
+renderRecipes();
+renderCreatures();
+route();
+</script>
+</body>
+</html>
