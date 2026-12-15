@@ -25,7 +25,6 @@ build/
   publish.py            打包成自包含单文件 HTML（给豆包/其他托管用）
   cdn-map.json          相对路径 → 外链图片地址（由 publish.py 注入）
 tools/split-data.py     当初从单文件版拆出 data/*.js 的脚本，留档
-.github/workflows/      GitHub Pages 自动部署
 ```
 
 ## 本地预览
@@ -75,7 +74,7 @@ node build/check.js
 
 ## 发布
 
-- **GitHub Pages**：推到 `main` 即自动部署（`.github/workflows/pages.yml`，先跑 `build/check.js` 再上传）。首次需在仓库 Settings → Pages → Source 选 **GitHub Actions**。
+- **GitHub Pages**：在仓库 Settings → Pages → Source 选 **Deploy from a branch**，分支 `main` / 目录 `/ (root)`，保存后即可访问 `https://leonliud.github.io/zhongxingren/`；之后每次 push 自动重建。仓库带 `.nojekyll`，静态资源不会被 Jekyll 过滤。
 - **单文件版**（给豆包/微信等只能传单文件的场景）：
 
 ```bash
@@ -91,7 +90,7 @@ python3 build/publish.py     # 产出 dist/星布谷地星旅手册.html，图�
 2. **本机脚本 + cron**：同一套抓取脚本放 `tools/`，本地定时跑再 push，适合需要人工过一眼的情况。
 3. **手动**：上游更新后跑一次抓取脚本 → `node build/check.js` → commit。
 
-当前仓库已内置 1 的骨架（Pages 部署 workflow），但**抓取脚本未内置**：上游字段与中文名会变，解析器需要按实际页面维护，硬塞一个不可靠的爬虫反而会污染数据。
+**抓取脚本未内置**：上游字段与中文名会变，解析器需要按实际页面维护，硬塞一个不可靠的爬虫反而会污染数据。建议先手写一次抓取脚本放到 `tools/`，跑通并人工校对后再挂到 Actions 的 `schedule:` 上。
 
 ## 免责声明
 
