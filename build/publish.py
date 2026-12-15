@@ -34,6 +34,15 @@ def main():
         inject = '<script>window.CDN_MAP = %s;</script>\n' % json.dumps(cdn, ensure_ascii=False)
         html = html.replace('<script>', inject + '<script>', 1)
 
+    # 3) 图标内联成 data URI，单文件版不依赖 assets/
+    import base64
+    svg = base64.b64encode(open(os.path.join(ROOT, 'assets/favicon.svg'), 'rb').read()).decode()
+    ico = base64.b64encode(open(os.path.join(ROOT, 'assets/favicon.ico'), 'rb').read()).decode()
+    png = base64.b64encode(open(os.path.join(ROOT, 'assets/apple-touch-icon.png'), 'rb').read()).decode()
+    html = html.replace('href="assets/favicon.svg"', 'href="data:image/svg+xml;base64,%s"' % svg)
+    html = html.replace('href="assets/favicon.ico"', 'href="data:image/x-icon;base64,%s"' % ico)
+    html = html.replace('href="assets/apple-touch-icon.png"', 'href="data:image/png;base64,%s"' % png)
+
     os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
     out = os.path.join(ROOT, 'dist', '星布谷地星旅手册.html')
     open(out, 'w', encoding='utf-8').write(html)

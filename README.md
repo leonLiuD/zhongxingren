@@ -16,6 +16,7 @@ data/
   levels.js             好感等级 1–8 级解锁表
   recipes.js            DISH_IMG（菜品图映射）+ RECIPES（165 道）
   creatures.js          CR_IMG（生物图映射）+ CREATURES（124 条）
+assets/favicon.svg / .ico / apple-touch-icon.png   站点图标（换图直接覆盖这三个文件）
 assets/xbgd/
   *.webp                12 张友邻头像，文件名 = key
   dishes/*.webp         菜品图标，文件名 = slug
