@@ -9,18 +9,24 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const ctx = vm.createContext({});
-const files = ['levels', 'neighbors', 'recipes', 'creatures', 'season', 'garden'];
+const files = ['levels', 'neighbors', 'recipes', 'creatures', 'season', 'garden', 'outfit', 'shop'];
 const src = files
   .map((f) => fs.readFileSync(path.join(ROOT, 'data', `${f}.js`), 'utf8'))
   .join('\n');
 const { AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG,
         SEASON_NOW, SEASON_LINES, SEASON_TIMELINE, SEASON_PASS, STARFEST, SEASON_TIPS, SEASON_LOOP,
         CROPS, PLOTS, CROP_QUALITY, LAYOUTS, FERTS, CARE, FARM_SKILL, FLOWERS, CROSS_RULES,
-        MARKET, MARKET_RULES, FRUIT_TREES } = vm.runInContext(
+        MARKET, MARKET_RULES, FRUIT_TREES,
+        OUTFIT_TIERS, OUTFIT_CATS, OUTFIT_SRC, OUTFIT_ITEMS, OUTFIT_SETS, OUTFIT_TIER_COUNT,
+        GLENN_TABS, GLENN_SEEDS_CROP, GLENN_SEEDS_FLOWER, GLENN_PICKS, GLENN_RULES,
+        LOMART_GROUPS, LOMART_PRICE, LOMART_STARFEST } = vm.runInContext(
   src + '\n;({AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG,'
       + 'SEASON_NOW, SEASON_LINES, SEASON_TIMELINE, SEASON_PASS, STARFEST, SEASON_TIPS, SEASON_LOOP,'
       + 'CROPS, PLOTS, CROP_QUALITY, LAYOUTS, FERTS, CARE, FARM_SKILL, FLOWERS, CROSS_RULES,'
-      + 'MARKET, MARKET_RULES, FRUIT_TREES});',
+      + 'MARKET, MARKET_RULES, FRUIT_TREES,'
+      + 'OUTFIT_TIERS, OUTFIT_CATS, OUTFIT_SRC, OUTFIT_ITEMS, OUTFIT_SETS, OUTFIT_TIER_COUNT,'
+      + 'GLENN_TABS, GLENN_SEEDS_CROP, GLENN_SEEDS_FLOWER, GLENN_PICKS, GLENN_RULES,'
+      + 'LOMART_GROUPS, LOMART_PRICE, LOMART_STARFEST});',
   ctx,
   { filename: 'data/*.js' }
 );
@@ -29,7 +35,8 @@ let bad = 0;
 const fail = (msg) => { bad++; console.log('  ✗ ' + msg); };
 
 console.log(`友邻 ${NEIGHBORS.length} · 好感等级 ${LEVELS.length} · 菜谱 ${RECIPES.length} · 生物 ${CREATURES.length}`
-  + ` · 赛季主线 ${SEASON_LINES.length} · 作物 ${CROPS.length} · 花系 ${FLOWERS.length}`);
+  + ` · 赛季主线 ${SEASON_LINES.length} · 作物 ${CROPS.length} · 花系 ${FLOWERS.length}`
+  + ` · 服饰 ${OUTFIT_ITEMS.length} · 套装 ${OUTFIT_SETS.length} · 电视购 ${Object.values(LOMART_GROUPS).reduce((a, b) => a + b.length, 0)}`);
 
 // 友邻
 const keys = new Set();
@@ -98,6 +105,35 @@ if (CROP_QUALITY.length !== 6) fail('品质档应为 6 档（含焕彩果王）'
 LAYOUTS.forEach((l) => { if (l.rows.join('').length !== 9) fail(`布局示意应为 3×3：${l.name}`); });
 if (FLOWERS.length !== 14) fail(`花系应为 14 个，当前 ${FLOWERS.length}`);
 if (FERTS.length !== 3) fail('肥料应为 3 种');
+
+// 服装
+if (OUTFIT_TIERS.map((t) => t[1]).join('') !== '普通优质珍稀特等奇迹') fail('服饰品阶应为 普通/优质/珍稀/特等/奇迹');
+const oNames = new Set();
+OUTFIT_ITEMS.forEach((it) => {
+  const [name, cat, rarity, src, price, sha] = it;
+  if (!name) return fail('服饰缺名称');
+  if (oNames.has(name)) fail(`服饰重名：${name}`);
+  oNames.add(name);
+  if (!OUTFIT_CATS.includes(cat)) fail(`服饰类别异常：${name} -> ${cat}`);
+  if (!(rarity >= 0 && rarity <= 4)) fail(`服饰品阶异常：${name} -> ${rarity}`);
+  if (!(src >= 0 && src <= 3)) fail(`服饰来源异常：${name} -> ${src}`);
+  if (typeof price !== 'number') fail(`服饰价格应为数字：${name}`);
+  if (!/^[0-9a-f]{64}$/.test(sha)) fail(`服饰图片 sha 异常：${name}`);
+});
+OUTFIT_SETS.forEach((s) => {
+  if (!s[2].length) fail(`套装没有部件：${s[0]}`);
+  s[2].forEach((p) => { if (!oNames.has(p)) fail(`套装部件查不到：${s[0]} -> ${p}`); });
+});
+
+// 购物
+if (GLENN_SEEDS_CROP.length + GLENN_SEEDS_FLOWER.length !== 40) fail('格连种子应为 40 种');
+if (!GLENN_TABS.length || !GLENN_RULES.length || !GLENN_PICKS.length) fail('格连商店数据不完整');
+const lTotal = Object.values(LOMART_GROUPS).reduce((a, b) => a + b.length, 0);
+if (lTotal !== 189) fail(`电视购商品应为 189 件，当前 ${lTotal}`);
+Object.entries(LOMART_GROUPS).forEach(([g, list]) => {
+  list.forEach((it) => { if (!it[0] || !(it[1] > 0)) fail(`电视购商品异常：${g} / ${it[0]}`); });
+});
+if (!LOMART_STARFEST.length) fail('电视购缺星礼巡乐套装');
 
 console.log(bad === 0 ? '✓ 全部通过' : `共 ${bad} 处问题`);
 process.exit(bad === 0 ? 0 : 1);

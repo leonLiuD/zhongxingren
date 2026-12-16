@@ -1,10 +1,10 @@
 # 星布谷地 · 星旅手册
 
-《星布谷地》（Petit Planet）非官方资料站：**友邻图鉴 / 好感等级 / 菜谱配方 / 生物图鉴**。
+《星布谷地》（Petit Planet）非官方资料站：**友邻图鉴 / 好感等级 / 菜谱配方 / 生物图鉴 / 赛季 / 种植 / 服装 / 购物**。
 纯静态站点，无框架、无构建依赖，双击 `index.html` 就能看。
 
-- 线上预览：https://leonliud.github.io/zhongxingren/
-- 内容规模：12 位友邻 · 8 级亲密度 · 165 道菜谱 · 124 种生物 · 4 条赛季主线 · 17 种作物 · 14 个花系
+- 线上预览：https://xing.zhongxingren1.bid/（自定义域） / https://leonliud.github.io/zhongxingren/
+- 内容规模：12 位友邻 · 8 级亲密度 · 165 道菜谱 · 124 种生物 · 4 条赛季主线 · 17 种作物 · 14 个花系 · 688 件服饰 · 43 套套装 · 189 件电视购商品
 - 菜谱与生物均带图标；食材名按品质染色并标注「（紫色）特优 / （金色）顶级」，可按白 / 紫 / 金筛选
 
 ## 目录结构
@@ -18,6 +18,8 @@ data/
   creatures.js          CR_IMG（生物图映射）+ CREATURES（124 条）
   season.js             当前赛季、四条主线、时间轴、季卡、星礼节、避坑
   garden.js             17 种作物、地块上限、品质档、布局、肥料、花系、菜市
+  outfit.js             688 件服饰（品阶/类别/来源/价格/图片）、43 套套装、获取渠道、染色规则
+  shop.js               格连商店五个货架与 40 种种子、络米电视购 189 件商品
 assets/favicon.svg / .ico / apple-touch-icon.png   站点图标（换图直接覆盖这三个文件）
 assets/xbgd/
   *.webp                12 张友邻头像，文件名 = key
@@ -28,6 +30,7 @@ build/
   publish.py            打包成自包含单文件 HTML（给豆包/其他托管用）
   cdn-map.json          相对路径 → 外链图片地址（由 publish.py 注入）
 tools/split-data.py     当初从单文件版拆出 data/*.js 的脚本，留档
+tools/gen-shop-data.py  抓 upstream 数据包重新生成 data/outfit.js 与 data/shop.js
 ```
 
 ## 本地预览
@@ -83,6 +86,18 @@ node build/check.js
 ```bash
 python3 build/publish.py     # 产出 dist/星布谷地星旅手册.html，图片用 cdn-map.json 里的外链
 ```
+
+## 服装 / 购物数据怎么更新
+
+`data/outfit.js`、`data/shop.js` 是**生成出来的**，不要手改。上游（种星手帐 loomix.fun）换了版本时：
+
+```bash
+python3 tools/gen-shop-data.py   # 改脚本顶部的 RELEASE 常量；下载缓存在 build/.cache/
+node build/check.js              # 校验件数、品阶、套装部件、价格
+```
+
+脚本会重新抓 `clothing/items.json`、`shops/glenns-goods.json`、`shops/loomix-mart.json`，
+核对「服饰 / 套装 / 电视购」的件数后重写两个数据文件，页面与统计自动跟着变。
 
 ## 数据自动更新
 

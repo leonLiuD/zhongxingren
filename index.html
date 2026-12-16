@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>星布谷地 · 星旅手册 | 友邻 · 好感 · 菜谱 · 生物</title>
+<title>星布谷地 · 星旅手册 | 友邻 · 好感 · 菜谱 · 生物 · 服装 · 商店</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#070d20">
-<meta name="description" content="星布谷地（Petit Planet）非官方资料站：友邻图鉴、好感等级、菜谱配方、生物图鉴。">
+<meta name="description" content="星布谷地（Petit Planet）非官方资料站：友邻图鉴、好感等级、菜谱配方、生物图鉴、服装图鉴、格连商店与络米电视购攻略。">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
 /* ===== 基础 ===== */
@@ -296,6 +296,29 @@ em.q-top{font-style:normal;font-weight:800;color:#ffd36b;text-shadow:0 0 10px rg
 .cdesc{margin:0;font-size:11.5px;color:var(--muted);line-height:1.6}
 .cdesc.none{color:var(--dim);font-style:italic}
 
+/* ===== 服装图鉴 ===== */
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
+.ocard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(165deg,rgba(26,39,74,.66),rgba(12,19,40,.8))}
+.oimg{aspect-ratio:1/1;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 56%,rgba(255,255,255,.09),rgba(255,255,255,.01) 72%)}
+.oimg img{width:100%;height:100%;object-fit:contain}
+.oimg .noimg{color:rgba(255,211,107,.4);font-size:20px}
+.oinfo{padding:8px 10px 10px;border-top:1px solid var(--line)}
+.oname{font-size:12px;font-weight:700;line-height:1.35;margin:0 0 6px;min-height:2.7em}
+.ometa{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:9.5px;color:var(--dim)}
+.otier{font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid transparent}
+.osrc{font-size:9.5px;color:#b9c8e6;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.oprice{font-size:9.5px;color:var(--gold)}
+.oload{display:flex;justify-content:center;margin:18px 0 0}
+.oload button{font-family:inherit;font-size:12.5px;padding:9px 22px;border-radius:999px;cursor:pointer;
+  color:#12182c;background:linear-gradient(180deg,#ffe7a8,#ffca5e);border:1px solid rgba(255,255,255,.35);font-weight:700}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.setcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.setcard h4{margin:0 0 6px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.setcard p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7}
+.seedwrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.seedwrap span{font-size:11px;color:#c3d4ef;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:6px;padding:2px 7px}
+
 /* ===== 页脚 ===== */
 footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;position:relative;z-index:1}
 .fin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:11.5px;color:var(--dim);line-height:1.8}
@@ -316,7 +339,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
 .tbl tr:last-child td{border-bottom:0}
 .tbl tr:hover td{background:rgba(146,178,255,.05)}
 .tbl .num{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-#market-table,#plot-table,#skill-table{min-width:0}
+#market-table,#plot-table,#skill-table,
+#tier-table,#source-table,#dye-table,#glenn-tab-table,#glenn-rule-table,#glenn-pick-table,
+#lomart-rule-table,#starfest-shop-table,#lomart-table{min-width:0}
 #market-table td{white-space:nowrap}
 .timeline{list-style:none;padding:0;margin:0}
 .timeline li{position:relative;padding:0 0 16px 22px;border-left:1px solid var(--line2);margin-left:6px}
@@ -385,6 +410,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
       <a href="#creatures" data-view="creatures">生物图鉴</a>
       <a href="#season" data-view="season">赛季攻略</a>
       <a href="#garden" data-view="garden">种植玩法</a>
+      <a href="#outfit" data-view="outfit">服装攻略</a>
+      <a href="#shop" data-view="shop">购物攻略</a>
     </nav>
   </div>
 </header>
@@ -423,8 +450,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
 
     <div class="sec-head" style="padding-top:0">
       <p class="eyebrow">Start Here</p>
-      <h2 class="sec">六个入口</h2>
-      <p class="sec-lead">按你此刻要做的事选一个：认人、刷好感、开火做饭、出门抓生物，还是赶赛季、下地种田。</p>
+      <h2 class="sec">八个入口</h2>
+      <p class="sec-lead">按你此刻要做的事选一个：认人、刷好感、开火做饭、出门抓生物、赶赛季、下地种田，还是搭一身衣服、跑一趟商店。</p>
     </div>
 
     <div class="entry-grid">
@@ -462,6 +489,18 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
         <span class="ico">🌱</span>
         <h3>种植玩法</h3>
         <p>17 种作物的成熟时间、地块上限、丰硕 / 奇异 / 果王的布局、配肥与花卉杂交。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#outfit">
+        <span class="ico">👗</span>
+        <h3>服装攻略</h3>
+        <p>688 件服饰按品阶、类别、获取途径筛选，43 套套装部件清单，染色与唤舟保底。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#shop">
+        <span class="ico">🛒</span>
+        <h3>购物攻略</h3>
+        <p>格连商店五个货架怎么买、种子清单与限购；络米电视购 189 件商品价目与心愿购。</p>
         <span class="arrow">→</span>
       </a>
     </div>
@@ -807,6 +846,137 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
     </div>
   </section>
 
+  <!-- ===== 视图：服装 ===== -->
+  <section class="view" id="view-outfit">
+    <div class="sec-head">
+      <p class="eyebrow">Wardrobe</p>
+      <h2 class="sec">服装攻略 · 白绿蓝紫金五档</h2>
+      <p class="sec-lead">全 688 件服饰，按品阶分白（普通）、绿（优质）、蓝（珍稀）、紫（特等）、金（奇迹）五档。绝大多数衣服能在格连商店用碎钱买到，节日与演出套装走络米电视购的足迹，紫金两档基本只在星海唤舟里。</p>
+    </div>
+
+    <div class="qbar">
+      <span><b id="outfit-total">688</b> 件服饰</span><span><b>43</b> 套套装</span>
+      <span><b>5</b> 档品阶</span><span><b>9</b> 条获取渠道</span><span><b>6</b> 个染色系</span>
+    </div>
+
+    <div class="two" style="margin-bottom:18px">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>五档品阶怎么认</h3>
+        <div class="tblwrap"><table class="tbl" id="tier-table"></table></div>
+        <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">品阶只影响稀有度与来源，不影响能不能穿。同一个套装里的部件品阶可能不同，凑套看的是套装名，不是单件颜色。</p>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>零氪先走这四条</h3>
+        <ol class="steps" id="outfit-order"></ol>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>九条获取渠道</h3>
+      <div class="tblwrap"><table class="tbl" id="source-table"></table></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>染色与发型：鲜花全染、泡泡挑染</h3>
+      <div class="tblwrap"><table class="tbl" id="dye-table"></table></div>
+      <ul class="tips" id="dye-tips" style="margin-top:12px"></ul>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--violet);box-shadow:0 0 12px var(--violet)"></span>43 套套装 · 集齐才解锁奇巧</h3>
+      <div class="setgrid" id="set-grid"></div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>服饰图鉴 · 688 件</h3>
+      <div class="filters" id="outfit-cat-filters"></div>
+      <div class="filters" id="outfit-tier-filters"></div>
+      <div class="filters" id="outfit-src-filters"></div>
+      <div class="filters">
+        <input class="search" id="outfit-search" type="search" placeholder="搜服饰名，如「礼服」「袜」" />
+      </div>
+      <p class="count" id="outfit-count"></p>
+      <div class="ogrid" id="outfit-grid"></div>
+      <div class="oload"><button id="outfit-more" type="button">显示更多</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：购物 ===== -->
+  <section class="view" id="view-shop">
+    <div class="sec-head">
+      <p class="eyebrow">Shopping</p>
+      <h2 class="sec">购物攻略 · 格连商店与络米电视购</h2>
+      <p class="sec-lead">两个店逻辑完全不同：格连商店花碎钱、每天 06:00 补货、能买种子和便宜衣服；络米电视购花足迹、每天随机上新一批、专出套装与发型。买之前先认准哪家用哪种钱。</p>
+    </div>
+
+    <div class="qbar">
+      <span>格连 <b>5</b> 个货架</span><span>种子 <b>40</b> 种 · 2 碎钱</span>
+      <span>服饰 <b>376</b> 件</span><span>电视购 <b>189</b> 件</span><span>发型 <b>2500</b> 足迹</span>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>格连商店 · 五个货架</h3>
+      <div class="tblwrap"><table class="tbl" id="glenn-tab-table"></table></div>
+      <div class="divider" style="margin:16px 0"></div>
+      <h3 style="margin-top:0"><span class="dot"></span>七条硬规则</h3>
+      <div class="tblwrap"><table class="tbl" id="glenn-rule-table"></table></div>
+    </div>
+
+    <div class="two" style="margin-bottom:18px">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>种子货架 · 40 种全 2 碎钱</h3>
+        <p style="margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.8">作物种 13 种，花卉与树苗 27 种。每天每种有购买上限，全买满也就 80 碎钱。</p>
+        <div style="font-size:11.5px;color:var(--gold);margin-top:10px">作物种子</div>
+        <div class="seedwrap" id="seed-crop"></div>
+        <div style="font-size:11.5px;color:var(--gold);margin-top:12px">花卉 / 树苗种子</div>
+        <div class="seedwrap" id="seed-flower"></div>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>每天怎么逛</h3>
+        <ol class="steps" id="glenn-order"></ol>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--violet);box-shadow:0 0 12px var(--violet)"></span>值得留意的价目</h3>
+      <div class="tblwrap"><table class="tbl" id="glenn-pick-table"></table></div>
+      <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">服饰价格跨度很大：最便宜的袜子 100 碎钱，恐龙睡衣 17500 碎钱；376 件服饰的中位数是 <b id="glenn-median">340</b> 碎钱。地板类 350–2700 碎钱，造景时按需买。</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>四个容易亏的地方</h3>
+      <ul class="tips" id="glenn-tips"></ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>络米电视购 · 足迹消费</h3>
+      <div class="tblwrap"><table class="tbl" id="lomart-rule-table"></table></div>
+    </div>
+
+    <div class="two" style="margin-bottom:18px">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>星礼巡乐一套多少钱</h3>
+        <div class="tblwrap"><table class="tbl" id="starfest-shop-table"></table></div>
+        <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">节日套装 6 件共 7400 足迹，加「星礼之夜」墙纸与地板各 600，整套约 8600 足迹。</p>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>足迹怎么花</h3>
+        <ol class="steps" id="lomart-order"></ol>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--violet);box-shadow:0 0 12px var(--violet)"></span>电视购价目表 · 189 件</h3>
+      <div class="filters" id="lomart-filters"></div>
+      <div class="filters"><input class="search" id="lomart-search" type="search" placeholder="搜商品名，如「发型」「柚木梯」" /></div>
+      <p class="count" id="lomart-count"></p>
+      <div class="tblwrap"><table class="tbl" id="lomart-table"></table></div>
+      <ul class="tips" id="lomart-tips" style="margin-top:14px"></ul>
+    </div>
+  </section>
+
 </div>
 
 <footer>
@@ -822,6 +992,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
 <script src="data/creatures.js"></script>
 <script src="data/season.js"></script>
 <script src="data/garden.js"></script>
+<script src="data/outfit.js"></script>
+<script src="data/shop.js"></script>
 <script>
 /* =========================================================
    数据层
@@ -834,7 +1006,7 @@ const ASSET = p => CDN_MAP[p] || ('assets/xbgd/' + p);
 /* =========================================================
    视图路由
    ========================================================= */
-const views = ['home','neighbors','bond','recipes','creatures','season','garden'];
+const views = ['home','neighbors','bond','recipes','creatures','season','garden','outfit','shop'];
 function route(){
   let id = (location.hash || '#home').replace('#','');
   if(!views.includes(id)) id = 'home';
@@ -1120,14 +1292,187 @@ document.getElementById('market-rules').innerHTML = MARKET_RULES.map(c=>`<li>${c
 document.getElementById('tree-table').innerHTML = tblHTML(['树', '果实', '其他掉落'], FRUIT_TREES);
 
 /* =========================================================
+   服装攻略
+   ========================================================= */
+const oState = { cat:'全部', tier:'全部', src:'全部', q:'' };
+let oLimit = 120;
+const PAGE = 120;
+const tierOf = r => OUTFIT_TIERS.find(t=>t[0]===r) || OUTFIT_TIERS[0];
+const tierBadge = r => {
+  const t = tierOf(r);
+  return `<span class="otier" style="color:${t[2]};border-color:${t[2]}59;background:${t[2]}1f">${t[1]}</span>`;
+};
+const srcBadge = s => `<span class="osrc">${OUTFIT_SRC[s]}</span>`;
+const money = (s,p) => p ? `<span class="oprice">${s===1?'足迹':'碎钱'} ${p}</span>` : '';
+
+// 品阶表
+document.getElementById('tier-table').innerHTML = tblHTML(
+  ['品阶', '颜色', '件数', '主要来路'],
+  OUTFIT_TIERS.map(t=>{
+    const cnt = (OUTFIT_TIER_COUNT.find(x=>x[0]===t[0])||[0,0])[1];
+    const from = {0:'格连商店、络米电视购',1:'格连商店、络米电视购、活动',2:'络米电视购套装、活动',3:'星海唤舟',4:'星海唤舟奇迹单品'}[t[0]];
+    return [t[0], t[1], cnt, from];
+  }),
+  r=>[
+    `<span class="otier" style="color:${tierOf(r[0])[2]};border-color:${tierOf(r[0])[2]}59;background:${tierOf(r[0])[2]}1f">${r[1]}</span>`,
+    `<span style="color:${tierOf(r[0])[2]};white-space:nowrap">■</span> ${['白','绿','蓝','紫','金'][r[0]]}`,
+    `<span class="num">${r[2]}</span>`,
+    r[3]
+  ]
+);
+
+// 渠道表
+document.getElementById('source-table').innerHTML = tblHTML(
+  ['渠道', '花什么', '怎么拿', '类型'],
+  OUTFIT_SOURCES,
+  r=>[`<b>${r[0]}</b>`, r[1], r[2], r[3]==='付费'?'<span class="osrc">付费</span>':`<span class="osrc">${r[3]}</span>`]
+);
+
+// 零氪顺序
+document.getElementById('outfit-order').innerHTML = [
+  '先清空自家格连商店里 300 碎钱以内的袜子、鞋和内搭，这部分最便宜也最百搭。',
+  '每天去 1 位友人家用满 5 件额度，专门补自家买不到的颜色。',
+  '络米电视购攒足迹，优先买整套里最显眼的连衣裙或上衣。',
+  '好感 8 级会送友邻同款，长期挂着刷好感，比抽卡划算。'
+].map(x=>`<li>${x}</li>`).join('');
+
+document.getElementById('dye-table').innerHTML = tblHTML(['方式', '材料', '规则'], OUTFIT_DYE);
+document.getElementById('dye-tips').innerHTML = OUTFIT_DYE_TIPS.map(x=>`<li>${x}</li>`).join('');
+
+// 套装
+document.getElementById('set-grid').innerHTML = OUTFIT_SETS.map(s=>
+  `<div class="setcard"><h4>${s[0]} ${tierBadge(s[1])}<span class="osrc">${s[2].length} 件</span></h4><p>${s[2].join('、')}</p></div>`
+).join('');
+
+// 图鉴筛选
+const oCats = ['全部', ...OUTFIT_CATS];
+document.getElementById('outfit-cat-filters').innerHTML = oCats.map(c=>
+  `<button class="fbtn${c==='全部'?' on':''}" data-cat="${c}">${c==='全部'?'全部类别':c}</button>`
+).join('');
+document.getElementById('outfit-tier-filters').innerHTML = ['全部', ...OUTFIT_TIERS.map(t=>t[1])].map(n=>
+  `<button class="fbtn${n==='全部'?' on':''}" data-tier="${n}">${n==='全部'?'全部品阶':n}</button>`
+).join('');
+document.getElementById('outfit-src-filters').innerHTML = ['全部', ...OUTFIT_SRC].map(n=>
+  `<button class="fbtn${n==='全部'?' on':''}" data-src="${n}">${n==='全部'?'全部来源':n}</button>`
+).join('');
+
+function renderOutfits(){
+  const q = oState.q.trim();
+  const list = OUTFIT_ITEMS.filter(it=>{
+    if(oState.cat!=='全部' && it[1]!==oState.cat) return false;
+    if(oState.tier!=='全部' && tierOf(it[2])[1]!==oState.tier) return false;
+    if(oState.src!=='全部' && OUTFIT_SRC[it[3]]!==oState.src) return false;
+    if(q && !it[0].includes(q)) return false;
+    return true;
+  });
+  const show = list.slice(0, oLimit);
+  document.getElementById('outfit-count').textContent =
+    `匹配 ${list.length} 件${list.length>show.length?`，已显示前 ${show.length} 件`:''}`;
+  document.getElementById('outfit-grid').innerHTML = show.length ? show.map(it=>
+    `<div class="ocard">
+      <div class="oimg">${it[5]?`<img src="${OUTFIT_IMG}${it[5]}.webp" alt="${it[0]}" loading="lazy">`:'<span class="noimg">✦</span>'}</div>
+      <div class="oinfo">
+        <p class="oname">${it[0]}</p>
+        <div class="ometa">${tierBadge(it[2])}${srcBadge(it[3])}</div>
+        <div class="ometa" style="margin-top:5px"><span>${it[1]}</span>${money(it[3], it[4])}</div>
+      </div>
+    </div>`
+  ).join('') : '<div class="empty">没有匹配的服饰，换个筛选试试</div>';
+  document.getElementById('outfit-more').style.display = list.length>show.length ? '' : 'none';
+}
+document.querySelectorAll('#outfit-cat-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    oState.cat = b.dataset.cat; oLimit = PAGE;
+    document.querySelectorAll('#outfit-cat-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderOutfits();
+  });
+});
+document.querySelectorAll('#outfit-tier-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    oState.tier = b.dataset.tier; oLimit = PAGE;
+    document.querySelectorAll('#outfit-tier-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderOutfits();
+  });
+});
+document.querySelectorAll('#outfit-src-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    oState.src = b.dataset.src; oLimit = PAGE;
+    document.querySelectorAll('#outfit-src-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderOutfits();
+  });
+});
+document.getElementById('outfit-search').addEventListener('input', e=>{
+  oState.q = e.target.value; oLimit = PAGE; renderOutfits();
+});
+document.getElementById('outfit-more').addEventListener('click', ()=>{ oLimit += PAGE; renderOutfits(); });
+
+/* =========================================================
+   购物攻略
+   ========================================================= */
+document.getElementById('glenn-tab-table').innerHTML = tblHTML(['货架', '卖什么', '参考价'], GLENN_TABS);
+document.getElementById('glenn-rule-table').innerHTML = tblHTML(['问题', '规则'], GLENN_RULES);
+document.getElementById('glenn-order').innerHTML = GLENN_ORDER.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('glenn-tips').innerHTML = GLENN_TIPS.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('seed-crop').innerHTML = GLENN_SEEDS_CROP.map(s=>`<span>${s.replace('种子','')}</span>`).join('');
+document.getElementById('seed-flower').innerHTML = GLENN_SEEDS_FLOWER.map(s=>`<span>${s.replace('种子','')}</span>`).join('');
+document.getElementById('glenn-median').textContent = GLENN_PRICE.median;
+document.getElementById('glenn-pick-table').innerHTML = tblHTML(
+  ['商品', '类别', '价格（碎钱）'],
+  GLENN_PICKS,
+  r=>[r[0], r[1]==='clothing'?'服饰':'家居', `<span class="num">${r[2]}</span>`]
+);
+
+document.getElementById('lomart-rule-table').innerHTML = tblHTML(['问题', '规则'], LOMART_RULES);
+document.getElementById('starfest-shop-table').innerHTML = tblHTML(
+  ['部件', '足迹'], LOMART_STARFEST, r=>[r[0], `<span class="num">${r[1]}</span>`]
+);
+document.getElementById('lomart-order').innerHTML = LOMART_ORDER.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('lomart-tips').innerHTML = LOMART_TIPS.map(x=>`<li>${x}</li>`).join('');
+
+const lGroups = Object.keys(LOMART_GROUPS);
+const lState = { g:'服饰', q:'' };
+document.getElementById('lomart-filters').innerHTML = ['全部', ...lGroups].map(g=>
+  `<button class="fbtn${g===lState.g?' on':''}" data-g="${g}">${g==='全部'?'全部分组':g}</button>`
+).join('');
+function renderLomart(){
+  const q = lState.q.trim();
+  const rows = lGroups.flatMap(g=>LOMART_GROUPS[g].map(it=>[it[0], g, it[1], it[2]])).filter(r=>{
+    if(!q && lState.g!=='全部' && r[1]!==lState.g) return false;
+    if(q && !r[0].includes(q)) return false;
+    return true;
+  });
+  document.getElementById('lomart-count').textContent = q
+    ? `搜「${q}」共 ${rows.length} 件`
+    : `${lState.g==='全部'?'全部分组':lState.g}共 ${rows.length} 件`;
+  document.getElementById('lomart-table').innerHTML = tblHTML(
+    ['商品', '分组', '品阶', '足迹'],
+    rows,
+    r=>[r[0], r[1], tierBadge(r[3]), `<span class="num">${r[2]}</span>`]
+  );
+}
+document.querySelectorAll('#lomart-filters .fbtn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    lState.g = b.dataset.g;
+    document.querySelectorAll('#lomart-filters .fbtn').forEach(x=>x.classList.toggle('on', x===b));
+    renderLomart();
+  });
+});
+document.getElementById('lomart-search').addEventListener('input', e=>{
+  lState.q = e.target.value; renderLomart();
+});
+
+/* =========================================================
    初始化
    ========================================================= */
 document.getElementById('stat-n').textContent = NEIGHBORS.length;
 document.getElementById('stat-r').textContent = RECIPES.length;
 document.getElementById('stat-c').textContent = CREATURES.length;
+document.getElementById('outfit-total').textContent = OUTFIT_ITEMS.length;
 renderNeighbors();
 renderRecipes();
 renderCreatures();
+renderOutfits();
+renderLomart();
 route();
 </script>
 </body>
