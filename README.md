@@ -4,7 +4,7 @@
 纯静态站点，无框架、无构建依赖，双击 `index.html` 就能看。
 
 - 线上预览：https://leonliud.github.io/zhongxingren/
-- 内容规模：12 位友邻 · 8 级亲密度 · 165 道菜谱 · 124 种生物
+- 内容规模：12 位友邻 · 8 级亲密度 · 165 道菜谱 · 124 种生物 · 4 条赛季主线 · 17 种作物 · 14 个花系
 - 菜谱与生物均带图标；食材名按品质染色并标注「（紫色）特优 / （金色）顶级」，可按白 / 紫 / 金筛选
 
 ## 目录结构
@@ -16,6 +16,8 @@ data/
   levels.js             好感等级 1–8 级解锁表
   recipes.js            DISH_IMG（菜品图映射）+ RECIPES（165 道）
   creatures.js          CR_IMG（生物图映射）+ CREATURES（124 条）
+  season.js             当前赛季、四条主线、时间轴、季卡、星礼节、避坑
+  garden.js             17 种作物、地块上限、品质档、布局、肥料、花系、菜市
 assets/favicon.svg / .ico / apple-touch-icon.png   站点图标（换图直接覆盖这三个文件）
 assets/xbgd/
   *.webp                12 张友邻头像，文件名 = key

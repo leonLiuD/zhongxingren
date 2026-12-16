@@ -9,12 +9,18 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const ctx = vm.createContext({});
-const files = ['levels', 'neighbors', 'recipes', 'creatures'];
+const files = ['levels', 'neighbors', 'recipes', 'creatures', 'season', 'garden'];
 const src = files
   .map((f) => fs.readFileSync(path.join(ROOT, 'data', `${f}.js`), 'utf8'))
   .join('\n');
-const { AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG } = vm.runInContext(
-  src + '\n;({AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG});',
+const { AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG,
+        SEASON_NOW, SEASON_LINES, SEASON_TIMELINE, SEASON_PASS, STARFEST, SEASON_TIPS, SEASON_LOOP,
+        CROPS, PLOTS, CROP_QUALITY, LAYOUTS, FERTS, CARE, FARM_SKILL, FLOWERS, CROSS_RULES,
+        MARKET, MARKET_RULES, FRUIT_TREES } = vm.runInContext(
+  src + '\n;({AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG,'
+      + 'SEASON_NOW, SEASON_LINES, SEASON_TIMELINE, SEASON_PASS, STARFEST, SEASON_TIPS, SEASON_LOOP,'
+      + 'CROPS, PLOTS, CROP_QUALITY, LAYOUTS, FERTS, CARE, FARM_SKILL, FLOWERS, CROSS_RULES,'
+      + 'MARKET, MARKET_RULES, FRUIT_TREES});',
   ctx,
   { filename: 'data/*.js' }
 );
@@ -22,7 +28,8 @@ const { AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG } = vm.runIn
 let bad = 0;
 const fail = (msg) => { bad++; console.log('  ✗ ' + msg); };
 
-console.log(`友邻 ${NEIGHBORS.length} · 好感等级 ${LEVELS.length} · 菜谱 ${RECIPES.length} · 生物 ${CREATURES.length}`);
+console.log(`友邻 ${NEIGHBORS.length} · 好感等级 ${LEVELS.length} · 菜谱 ${RECIPES.length} · 生物 ${CREATURES.length}`
+  + ` · 赛季主线 ${SEASON_LINES.length} · 作物 ${CROPS.length} · 花系 ${FLOWERS.length}`);
 
 // 友邻
 const keys = new Set();
@@ -66,6 +73,31 @@ CREATURES.forEach((c) => {
   if (c.length < 9) fail(`生物字段不足 9 项：${name}`);
   if (!CR_IMG[name] && !['青鳝', '海神后海螯虾', '海螯虾'].includes(name)) fail(`生物缺图片映射：${name}`);
 });
+
+// 赛季
+['name', 'start', 'end', 'zone', 'coin'].forEach((k) => {
+  if (!SEASON_NOW[k]) fail(`赛季缺字段：${k}`);
+});
+if (!SEASON_LINES.length) fail('赛季主线为空');
+if (!SEASON_TIMELINE.length) fail('赛季时间轴为空');
+if (!STARFEST.acts.length) fail('星礼节玩法为空');
+if (!SEASON_TIPS.order.length || !SEASON_TIPS.traps.length) fail('赛季顺序 / 避坑为空');
+
+// 种植
+if (CROPS.length !== 17) fail(`作物应为 17 种，当前 ${CROPS.length}`);
+CROPS.forEach((c) => {
+  if (c.length !== 6) fail(`作物字段应为 6 项：${c[0]}`);
+  if (![1, 2].includes(c[2])) fail(`成熟天数只应写 1 或 2：${c[0]}`);
+  if (![1, 3].includes(c[3])) fail(`收获次数只应写 1 或 3：${c[0]}`);
+});
+PLOTS.forEach((p, i) => {
+  if (i && PLOTS[i - 1][1] >= p[1]) fail(`地块数量没有递增：${p[0]}`);
+});
+if (PLOTS[0][1] !== 35 || PLOTS[PLOTS.length - 1][1] !== 90) fail('地块应为 35 起步、90 封顶');
+if (CROP_QUALITY.length !== 6) fail('品质档应为 6 档（含焕彩果王）');
+LAYOUTS.forEach((l) => { if (l.rows.join('').length !== 9) fail(`布局示意应为 3×3：${l.name}`); });
+if (FLOWERS.length !== 14) fail(`花系应为 14 个，当前 ${FLOWERS.length}`);
+if (FERTS.length !== 3) fail('肥料应为 3 种');
 
 console.log(bad === 0 ? '✓ 全部通过' : `共 ${bad} 处问题`);
 process.exit(bad === 0 ? 0 : 1);

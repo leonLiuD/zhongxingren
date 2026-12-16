@@ -301,7 +301,51 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
 .fin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:11.5px;color:var(--dim);line-height:1.8}
 .fin b{color:var(--muted);font-weight:700}
 
+/* ===== 赛季 / 种植 ===== */
+.seasonbar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.sbcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.sbcard .k{font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.sbcard b{display:block;font-size:19px;margin:7px 0 5px;color:#fff;letter-spacing:.02em}
+.sbcard .s{font-size:12px;color:var(--muted);line-height:1.75}
+.tblwrap{overflow-x:auto;max-width:100%}
+.panel,.lay{min-width:0}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+.tbl th{text-align:left;font-weight:600;font-size:10.5px;letter-spacing:.1em;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;line-height:1.7}
+.tbl td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:rgba(146,178,255,.05)}
+.tbl .num{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+#market-table,#plot-table,#skill-table{min-width:0}
+#market-table td{white-space:nowrap}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{position:relative;padding:0 0 16px 22px;border-left:1px solid var(--line2);margin-left:6px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li::before{content:'';position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.timeline li.on::before{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.timeline li.end::before{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.timeline .d{font-size:11.5px;color:var(--gold);letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.timeline .t{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:3px}
+.layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lay{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.lay h4{margin:0 0 10px;font-size:12.5px;color:#fff}
+.plotgrid{display:grid;grid-template-columns:repeat(3,26px);gap:4px;margin-bottom:10px}
+.plotgrid i{width:26px;height:26px;border-radius:7px;display:block;background:rgba(146,178,255,.12);border:1px solid var(--line)}
+.plotgrid i.t{background:rgba(255,211,107,.85);border-color:transparent}
+.plotgrid i.s{background:rgba(255,158,199,.8);border-color:transparent}
+.plotgrid i.p{background:rgba(180,148,255,.8);border-color:transparent}
+.plotgrid i.a{background:rgba(126,227,193,.75);border-color:transparent}
+.plotgrid i.b{background:rgba(143,184,255,.7);border-color:transparent}
+.plotgrid i.c{background:rgba(255,176,102,.75);border-color:transparent}
+.plotgrid i.n{background:rgba(146,178,255,.26)}
+.lay p{margin:0;font-size:11.5px;color:var(--dim);line-height:1.7}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.qbar span{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.qbar span b{color:#fff;font-weight:700}
+
 @media (max-width:900px){
+  .seasonbar{grid-template-columns:1fr}
+  .layouts{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;padding-top:34px}
   .planet-scene{height:300px;order:-1;transform:scale(.9)}
   .two{grid-template-columns:1fr}
@@ -313,7 +357,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
   .topbar-in{padding:10px 14px 8px;gap:8px;flex-wrap:wrap}
   .brand{font-size:13px}
   .brand small{display:none}
-  .nav{width:100%;margin-left:0;justify-content:space-between;overflow:visible;gap:0}
+  .nav{width:100%;margin-left:0;justify-content:flex-start;flex-wrap:wrap;overflow:visible;gap:2px 0;row-gap:3px}
+  .nav a{white-space:nowrap;padding:5px 8px;font-size:11.5px}
   .nav a{padding:5px 7px;font-size:11.5px;letter-spacing:0}
   .float-tag{font-size:9.5px;padding:3px 8px}
   .ft1{left:2px}.ft2{left:0}
@@ -338,6 +383,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
       <a href="#bond" data-view="bond">好感等级</a>
       <a href="#recipes" data-view="recipes">菜谱配方</a>
       <a href="#creatures" data-view="creatures">生物图鉴</a>
+      <a href="#season" data-view="season">赛季攻略</a>
+      <a href="#garden" data-view="garden">种植玩法</a>
     </nav>
   </div>
 </header>
@@ -376,8 +423,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
 
     <div class="sec-head" style="padding-top:0">
       <p class="eyebrow">Start Here</p>
-      <h2 class="sec">四个入口</h2>
-      <p class="sec-lead">按你此刻要做的事选一个：认人、刷好感、开火做饭、还是出门抓生物。</p>
+      <h2 class="sec">六个入口</h2>
+      <p class="sec-lead">按你此刻要做的事选一个：认人、刷好感、开火做饭、出门抓生物，还是赶赛季、下地种田。</p>
     </div>
 
     <div class="entry-grid">
@@ -403,6 +450,18 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
         <span class="ico">🐟</span>
         <h3>生物图鉴</h3>
         <p>鱼类、陆地生物、海岸生物怎么抓、什么天气出、哪些是金色与限定。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#season">
+        <span class="ico">❄️</span>
+        <h3>赛季攻略</h3>
+        <p>沐雪季四条主线、季卡怎么买、雪泉阿奇宝换什么，以及星礼节的限时玩法与截止时间。</p>
+        <span class="arrow">→</span>
+      </a>
+      <a class="entry" href="#garden">
+        <span class="ico">🌱</span>
+        <h3>种植玩法</h3>
+        <p>17 种作物的成熟时间、地块上限、丰硕 / 奇异 / 果王的布局、配肥与花卉杂交。</p>
         <span class="arrow">→</span>
       </a>
     </div>
@@ -622,11 +681,137 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
     </div>
   </section>
 
+  <!-- ===== 视图：赛季 ===== -->
+  <section class="view" id="view-season">
+    <div class="sec-head">
+      <p class="eyebrow">Season</p>
+      <h2 class="sec">赛季攻略 · 奇季怎么赶</h2>
+      <p class="sec-lead">一个「奇季」约两个月，限定友邻、限定生物、限定代币跟着换一茬。当前是 1.0「沐雪季：冬日得闲时」，同时叠着圣诞档的星礼节。季末一到，限定友邻会走、纪念礼下架，别把该做的事拖到最后一周。</p>
+    </div>
+
+    <div class="seasonbar" id="season-bar"></div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>先搞清楚「赛季」是什么</h3>
+      <div class="tblwrap"><table class="tbl" id="season-loop"></table></div>
+    </div>
+
+    <div class="mech" id="season-lines"></div>
+
+    <div class="two" style="margin-top:18px">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>本季时间轴</h3>
+        <ul class="timeline" id="season-timeline"></ul>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>季卡买哪档</h3>
+        <div class="tblwrap"><table class="tbl" id="season-pass"></table></div>
+        <div class="warn" style="margin-top:12px"><b>三条硬规则</b>：季卡在结束前 3 小时停售；想拿奇遇纪念礼必须先激活任意档位季卡；双人版的副卡送出后 24 小时内没人领会自动退回。</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>星礼节（限时叠加）</h3>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.85" id="starfest-time"></p>
+      <div class="tblwrap"><table class="tbl" id="starfest-table"></table></div>
+    </div>
+
+    <div class="two" style="margin-top:18px">
+      <div class="panel">
+        <h3><span class="dot"></span>行动顺序</h3>
+        <ol class="steps" id="season-order"></ol>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>五个坑</h3>
+        <ul class="tips" id="season-traps"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：种植 ===== -->
+  <section class="view" id="view-garden">
+    <div class="sec-head">
+      <p class="eyebrow">Farming</p>
+      <h2 class="sec">种植玩法 · 从下种到果王</h2>
+      <p class="sec-lead">露卡树 2 级解锁，开局 35 块地、上限 90 块。17 种作物成熟只要 1–2 天，真正拉开差距的是「怎么摆」：同种连片出丰硕，混种出奇异，两株稀有成对才出梦幻果王。</p>
+    </div>
+
+    <div class="qbar">
+      <span><b>17</b> 种作物</span><span><b>35 → 90</b> 块地</span><span><b>5</b> 档品质</span>
+      <span><b>14</b> 花系 93 色</span><span><b>3</b> 种肥料</span><span><b>6</b> 格浇水范围</span>
+    </div>
+
+    <div class="two" style="margin-bottom:18px">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>怎么解锁，地块怎么变多</h3>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.85">露卡树 2 级接「和云果一起种植」任务，拿到铲子和水桶就能在空地挖坑下种。地块上限只跟露卡树等级走：开局 35 块，之后 11 个等级各 +5，Lv.29 到顶 90 块。</p>
+        <div class="tblwrap"><table class="tbl" id="plot-table"></table></div>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>种田技能的关键节点</h3>
+        <div class="tblwrap"><table class="tbl" id="skill-table"></table></div>
+        <div class="warn" style="margin-top:12px"><b>别提前铺满</b>：地块是随露卡树一圈圈长出来的，田里留几格空位，等升级后再集中播种，比一开始种满更好安排轮作。</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>17 种作物 · 成熟时间与种子来源</h3>
+      <div class="tblwrap"><table class="tbl" id="crop-table"></table></div>
+      <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">1 天作物每颗种子只收一次，2 天作物收三次（第三次后植株枯萎，可以当肥料原料）。商店种子 2 碎钱一颗、每天每种限购 20 颗；去别的星球商店能突破这个限制。</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--violet);box-shadow:0 0 12px var(--violet)"></span>品质五档 + 焕彩果王</h3>
+      <div class="tblwrap"><table class="tbl" id="quality-table"></table></div>
+      <div class="divider" style="margin:16px 0"></div>
+      <h3 style="margin-top:0"><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>三种布局，照着摆就行</h3>
+      <div class="layouts" id="layout-cards"></div>
+    </div>
+
+    <div class="two" style="margin-bottom:18px">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--mint);box-shadow:0 0 12px var(--mint)"></span>日常照料</h3>
+        <ul class="tips" id="care-list"></ul>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>三种肥料怎么配</h3>
+        <div class="tblwrap"><table class="tbl" id="fert-table"></table></div>
+        <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">原料越多、品质越好，出肥越多；堆肥机每批最多 50 份，放错可取消退回。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3><span class="dot" style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></span>花卉：14 花系 93 色，杂交才有稀有档</h3>
+      <div class="tblwrap"><table class="tbl" id="flower-table"></table></div>
+      <div class="divider" style="margin:16px 0"></div>
+      <h3 style="margin-top:0"><span class="dot"></span>杂交六条规则</h3>
+      <ul class="tips" id="cross-rules"></ul>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>卖出价：种什么最赚</h3>
+        <div class="tblwrap"><table class="tbl" id="market-table"></table></div>
+        <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">参考价随菜市浮动，果王按 100% 倍率估算。</p>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--sky);box-shadow:0 0 12px var(--sky)"></span>菜市规则</h3>
+        <ul class="tips" id="market-rules"></ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3><span class="dot" style="background:var(--tf);box-shadow:0 0 12px var(--tf)"></span>会结果的五种树</h3>
+      <div class="tblwrap"><table class="tbl" id="tree-table"></table></div>
+      <p style="margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8">树苗 3 天成熟、不用浇水，但树与树之间要留间距；要拿果子就把树砍掉。云果亲密度到 8 级后，她的蔬果作物园会给你 9 块不占额度、由她代管的地。</p>
+    </div>
+  </section>
+
 </div>
 
 <footer>
   <div class="fin">
-    <div><b>星布谷地 · 星旅手册</b><br>非官方资料整理，数据基于公测 1.0 与社区实测，最后更新 2026-12-13。</div>
+    <div><b>星布谷地 · 星旅手册</b><br>非官方资料整理，数据基于公测 1.0 与社区实测，最后更新 2026-12-16。</div>
     <div style="text-align:right">数值与文案可能随版本调整，一切以游戏内为准。<br>参考：米游社 / BWiki / StarNook / PlanetTender 等社区资料。</div>
   </div>
 </footer>
@@ -635,6 +820,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
 <script src="data/neighbors.js"></script>
 <script src="data/recipes.js"></script>
 <script src="data/creatures.js"></script>
+<script src="data/season.js"></script>
+<script src="data/garden.js"></script>
 <script>
 /* =========================================================
    数据层
@@ -647,7 +834,7 @@ const ASSET = p => CDN_MAP[p] || ('assets/xbgd/' + p);
 /* =========================================================
    视图路由
    ========================================================= */
-const views = ['home','neighbors','bond','recipes','creatures'];
+const views = ['home','neighbors','bond','recipes','creatures','season','garden'];
 function route(){
   let id = (location.hash || '#home').replace('#','');
   if(!views.includes(id)) id = 'home';
@@ -844,6 +1031,93 @@ document.querySelectorAll('#creature-quality-filters .fbtn').forEach(b=>{
 document.getElementById('creature-search').addEventListener('input', e=>{
   cState.q = e.target.value; renderCreatures();
 });
+
+/* =========================================================
+   赛季
+   ========================================================= */
+const tblHTML = (head, rows, map) => `<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${(map?map(r):r).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+document.getElementById('season-bar').innerHTML = `
+  <div class="sbcard"><span class="k">当前赛季</span><b>${SEASON_NOW.name} · ${SEASON_NOW.sub}</b><span class="s">${SEASON_NOW.start} → ${SEASON_NOW.end}<br>版本 ${SEASON_NOW.ver}</span></div>
+  <div class="sbcard"><span class="k">怎么进</span><b>${SEASON_NOW.zone}</b><span class="s">前置：${SEASON_NOW.req}<br>${SEASON_NOW.map}</span></div>
+  <div class="sbcard"><span class="k">当季代币</span><b>${SEASON_NOW.coin}</b><span class="s">每日足迹产出，买季卡额外 +1<br>季末未用完自动转足迹</span></div>`;
+
+document.getElementById('season-loop').innerHTML = tblHTML(['项目', '说明'], SEASON_LOOP);
+
+document.getElementById('season-lines').innerHTML = SEASON_LINES.map(l=>`
+  <div class="mechcard">
+    <h4>${l.t}</h4>
+    <p>${l.p}</p>
+    <div class="qbar" style="margin:10px 0 0">${l.k.map(k=>`<span>${k}</span>`).join('')}</div>
+    <p style="color:var(--gold);font-size:11.5px;margin:8px 0 0">${l.hot}</p>
+  </div>
+`).join('');
+
+document.getElementById('season-timeline').innerHTML = SEASON_TIMELINE.map(t=>`
+  <li class="${t[2]}"><div class="d">${t[0]}</div><div class="t">${t[1]}</div></li>
+`).join('');
+
+document.getElementById('season-pass').innerHTML = tblHTML(['档位', '权益', '备注'], SEASON_PASS);
+
+document.getElementById('starfest-time').innerHTML = `<b style="color:#fff">${STARFEST.name}</b> · ${STARFEST.time}`;
+document.getElementById('starfest-table').innerHTML = tblHTML(['玩法', '怎么玩', '能给什么'], STARFEST.acts);
+
+document.getElementById('season-order').innerHTML = SEASON_TIPS.order.map(o=>`<li>${o}</li>`).join('');
+document.getElementById('season-traps').innerHTML = SEASON_TIPS.traps.map(o=>`<li>${o}</li>`).join('');
+
+/* =========================================================
+   种植
+   ========================================================= */
+document.getElementById('plot-table').innerHTML = tblHTML(
+  ['露卡树等级', '累计地块'],
+  PLOTS,
+  r=>[r[0], `<span class="num">${r[1]}</span> 块`]
+);
+
+document.getElementById('skill-table').innerHTML = tblHTML(['技能等级', '解锁内容'], FARM_SKILL);
+
+document.getElementById('crop-table').innerHTML = tblHTML(
+  ['作物', '类型', '成熟', '每颗种子收获', '种子来源', '地区'],
+  CROPS,
+  r=>[r[0], r[1], `<span class="num">${r[2]}</span> 天`, `<span class="num">${r[3]}</span> 次`, r[4], r[5]]
+);
+
+document.getElementById('quality-table').innerHTML = tblHTML(
+  ['品质', '稀有度', '怎么出', '备注'],
+  CROP_QUALITY,
+  r=>[r[0], r[1], r[2], r[3]]
+);
+
+const cellClass = c => ({T:'t', S:'s', P:'p', A:'a', B:'b', C:'c', N:'n'}[c] || '');
+document.getElementById('layout-cards').innerHTML = LAYOUTS.map(l=>`
+  <div class="lay">
+    <h4>${l.name}</h4>
+    <div class="plotgrid">${l.rows.join('').split('').map(c=>`<i class="${cellClass(c)}"></i>`).join('')}</div>
+    <p>${l.legend}</p>
+  </div>
+`).join('');
+
+document.getElementById('care-list').innerHTML = CARE.map(c=>`<li><b>${c[0]}</b>：${c[1]}</li>`).join('');
+
+document.getElementById('fert-table').innerHTML = tblHTML(['肥料', '作用', '不生效', '主要原料'], FERTS);
+
+document.getElementById('flower-table').innerHTML = tblHTML(
+  ['花系', '分组', '基础色', '颜色总数'],
+  FLOWERS,
+  r=>[r[0], r[1], `<span class="num">${r[2]}</span> 种`, `<span class="num">${r[3]}</span> 色`]
+);
+
+document.getElementById('cross-rules').innerHTML = CROSS_RULES.map(c=>`<li>${c}</li>`).join('');
+
+document.getElementById('market-table').innerHTML = tblHTML(
+  ['作物', '瘦小', '普通', '丰硕 / 奇异', '梦幻果王'],
+  MARKET,
+  r=>[r[0], ...r.slice(1).map(v=>typeof v==='number'?`<span class="num">${v}</span>`:v)]
+);
+
+document.getElementById('market-rules').innerHTML = MARKET_RULES.map(c=>`<li>${c}</li>`).join('');
+
+document.getElementById('tree-table').innerHTML = tblHTML(['树', '果实', '其他掉落'], FRUIT_TREES);
 
 /* =========================================================
    初始化
