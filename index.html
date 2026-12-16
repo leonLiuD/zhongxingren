@@ -317,7 +317,16 @@ em.q-top{font-style:normal;font-weight:800;color:#ffd36b;text-shadow:0 0 10px rg
 .setcard h4{margin:0 0 6px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .setcard p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.7}
 .seedwrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.seedwrap span{font-size:11px;color:#c3d4ef;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:6px;padding:2px 7px}
+.seedwrap span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#c3d4ef;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:6px;padding:2px 7px}
+.seedwrap span img{width:20px;height:20px;object-fit:contain}
+.tthumb{width:38px;height:38px;border-radius:9px;display:inline-grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.10),rgba(255,255,255,.01) 72%);border:1px solid var(--line)}
+.tthumb img{width:100%;height:100%;object-fit:contain}
+.tthumb.face{position:relative}
+.tthumb.face img{position:absolute;inset:0}
+.tthumb.noimg{color:rgba(255,211,107,.4);font-size:15px}
+.tbl td .tthumb{vertical-align:middle}
+.tbl td:has(.tthumb){padding-top:6px;padding-bottom:6px}
 
 /* ===== 页脚 ===== */
 footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;position:relative;z-index:1}
@@ -1295,6 +1304,11 @@ document.getElementById('tree-table').innerHTML = tblHTML(['树', '果实', '其
 /* =========================================================
    服装攻略
    ========================================================= */
+// 商店缩略图：单图 = 物品图；两图 = 发型 / 瞳型的「脸底 + 前景」合成
+const thumbHTML = img => !img ? '<span class="tthumb noimg">✦</span>'
+  : img.length > 1
+    ? `<span class="tthumb face"><img src="${OUTFIT_IMG}${img[0]}.webp" alt="" loading="lazy"><img class="fg" src="${OUTFIT_IMG}${img[1]}.webp" alt="" loading="lazy"></span>`
+    : `<span class="tthumb"><img src="${OUTFIT_IMG}${img[0]}.webp" alt="" loading="lazy"></span>`;
 const oState = { cat:'全部', tier:'全部', src:'全部', q:'' };
 let oLimit = 120;
 const PAGE = 120;
@@ -1414,18 +1428,18 @@ document.getElementById('glenn-tab-table').innerHTML = tblHTML(['货架', '卖�
 document.getElementById('glenn-rule-table').innerHTML = tblHTML(['问题', '规则'], GLENN_RULES);
 document.getElementById('glenn-order').innerHTML = GLENN_ORDER.map(x=>`<li>${x}</li>`).join('');
 document.getElementById('glenn-tips').innerHTML = GLENN_TIPS.map(x=>`<li>${x}</li>`).join('');
-document.getElementById('seed-crop').innerHTML = GLENN_SEEDS_CROP.map(s=>`<span>${s.replace('种子','')}</span>`).join('');
-document.getElementById('seed-flower').innerHTML = GLENN_SEEDS_FLOWER.map(s=>`<span>${s.replace('种子','')}</span>`).join('');
+document.getElementById('seed-crop').innerHTML = GLENN_SEEDS_CROP.map(s=>`<span>${thumbHTML(s[1])}${s[0]}</span>`).join('');
+document.getElementById('seed-flower').innerHTML = GLENN_SEEDS_FLOWER.map(s=>`<span>${thumbHTML(s[1])}${s[0]}</span>`).join('');
 document.getElementById('glenn-median').textContent = GLENN_PRICE.median;
 document.getElementById('glenn-pick-table').innerHTML = tblHTML(
-  ['商品', '类别', '价格（碎钱）'],
+  ['', '商品', '类别', '价格（碎钱）'],
   GLENN_PICKS,
-  r=>[r[0], r[1]==='clothing'?'服饰':'家居', `<span class="num">${r[2]}</span>`]
+  r=>[thumbHTML(r[3]), r[0], r[1]==='clothing'?'服饰':'家居', `<span class="num">${r[2]}</span>`]
 );
 
 document.getElementById('lomart-rule-table').innerHTML = tblHTML(['问题', '规则'], LOMART_RULES);
 document.getElementById('starfest-shop-table').innerHTML = tblHTML(
-  ['部件', '足迹'], LOMART_STARFEST, r=>[r[0], `<span class="num">${r[1]}</span>`]
+  ['', '部件', '足迹'], LOMART_STARFEST, r=>[thumbHTML(r[2]), r[0], `<span class="num">${r[1]}</span>`]
 );
 document.getElementById('lomart-order').innerHTML = LOMART_ORDER.map(x=>`<li>${x}</li>`).join('');
 document.getElementById('lomart-tips').innerHTML = LOMART_TIPS.map(x=>`<li>${x}</li>`).join('');
@@ -1437,7 +1451,7 @@ document.getElementById('lomart-filters').innerHTML = ['全部', ...lGroups].map
 ).join('');
 function renderLomart(){
   const q = lState.q.trim();
-  const rows = lGroups.flatMap(g=>LOMART_GROUPS[g].map(it=>[it[0], g, it[1], it[2]])).filter(r=>{
+  const rows = lGroups.flatMap(g=>LOMART_GROUPS[g].map(it=>[it[0], g, it[1], it[2], it[3]])).filter(r=>{
     if(!q && lState.g!=='全部' && r[1]!==lState.g) return false;
     if(q && !r[0].includes(q)) return false;
     return true;
@@ -1446,9 +1460,9 @@ function renderLomart(){
     ? `搜「${q}」共 ${rows.length} 件`
     : `${lState.g==='全部'?'全部分组':lState.g}共 ${rows.length} 件`;
   document.getElementById('lomart-table').innerHTML = tblHTML(
-    ['商品', '分组', '品阶', '足迹'],
+    ['', '商品', '分组', '品阶', '足迹'],
     rows,
-    r=>[r[0], r[1], tierBadge(r[3]), `<span class="num">${r[2]}</span>`]
+    r=>[thumbHTML(r[4]), r[0], r[1], tierBadge(r[3]), `<span class="num">${r[2]}</span>`]
   );
 }
 document.querySelectorAll('#lomart-filters .fbtn').forEach(b=>{

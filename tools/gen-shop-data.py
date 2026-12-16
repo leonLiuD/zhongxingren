@@ -53,16 +53,33 @@ def sources(row):
     return [l for p in (row.get('purchase') or []) for l in p.get('sourceLabels', [])]
 
 
+def img_of(row, images):
+    """条目的缩略图：普通物品一张图；发型 / 瞳型是「脸底 + 前景」两层合成。"""
+    if row.get('image'):
+        return [images[row['image']['$image']]['sha256']]
+    card = row.get('card') or {}
+    face = card.get('face')
+    if face:
+        bg = face['background']['file']
+        fg = face['foreground']
+        return [images[bg['$image']]['sha256'], images[fg['$image']]['sha256']]
+    return None
+
+
 def js(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 
 
 def main():
+    glenn_payload = fetch('shops/glenns-goods.json')
+    mart_payload = fetch('shops/loomix-mart.json')
     items_payload = fetch('clothing/items.json')
     images = items_payload['images']
     clothes = items_payload['data']
-    glenn = shop_rows(fetch('shops/glenns-goods.json'))
-    mart = shop_rows(fetch('shops/loomix-mart.json'))
+    glenn = shop_rows(glenn_payload)
+    mart = shop_rows(mart_payload)
+    g_img = glenn_payload['images']
+    m_img = mart_payload['images']
 
     # ---------- 服饰 ----------
     src_name = ['格连商店', '络米电视购', '星海唤舟', '其他']
@@ -104,10 +121,11 @@ def main():
                      if v.get('category') == 'clothing' and v.get('purchase')]
     glenn_clothes.sort(key=lambda x: x[1])
     med = int(statistics.median([p for _, p in glenn_clothes]))
-    seeds = [v['name'] for v in glenn.values()
-             if any('缤纷园艺' in l for l in sources(v))]
-    crop_seeds = [s for s in seeds if not re.search('花|树|雏菊|月季|百合|向日葵|帝王花|朱顶红|矮牵牛', s)]
-    flower_seeds = [s for s in seeds if s not in crop_seeds]
+    seeds = [v for v in glenn.values() if any('缤纷园艺' in l for l in sources(v))]
+    crop_rows = [s for s in seeds if not re.search('花|树|雏菊|月季|百合|向日葵|帝王花|朱顶红|矮牵牛', s['name'])]
+    flower_rows = [s for s in seeds if s not in crop_rows]
+    crop_seeds = [[r['name'].replace('种子', ''), img_of(r, g_img)] for r in crop_rows]
+    flower_seeds = [[r['name'].replace('种子', ''), img_of(r, g_img)] for r in flower_rows]
 
     def pick(names):
         d = {v['name']: v for v in glenn.values() if v.get('purchase')}
@@ -116,7 +134,7 @@ def main():
             v = d.get(n)
             if not v:
                 continue
-            out.append([n, v.get('category'), price(v)])
+            out.append([n, v.get('category'), price(v), img_of(v, g_img)])
         return out
 
     glenn_picks = pick([
@@ -136,19 +154,19 @@ def main():
         n = v['name']
         p = price(v)
         if n.startswith('发型'):
-            groups['发型'].append([n, p, v.get('rarity', 0)])
+            groups['发型'].append([n, p, v.get('rarity', 0), img_of(v, m_img)])
         elif n.startswith('瞳型'):
-            groups['瞳型'].append([n, p, v.get('rarity', 0)])
+            groups['瞳型'].append([n, p, v.get('rarity', 0), img_of(v, m_img)])
         elif v.get('category') == 'furniture':
-            groups['家具 / 创想卡'].append([n, p, v.get('rarity', 0)])
+            groups['家具 / 创想卡'].append([n, p, v.get('rarity', 0), img_of(v, m_img)])
         elif v.get('category') == 'construction':
-            groups['道路 / 场景'].append([n, p, v.get('rarity', 0)])
+            groups['道路 / 场景'].append([n, p, v.get('rarity', 0), img_of(v, m_img)])
         else:
-            groups['服饰'].append([n, p, v.get('rarity', 0)])
+            groups['服饰'].append([n, p, v.get('rarity', 0), img_of(v, m_img)])
     for g in groups.values():
         g.sort(key=lambda x: (x[1], x[0]))
-    mart_prices = [p for g in groups.values() for _, p, _ in g]
-    starfest = [x for x in groups['服饰'] if x[0].startswith('星礼')]
+    mart_prices = [g[1] for grp in groups.values() for g in grp]
+    starfest = [[x[0], x[1], x[3]] for grp in groups.values() for x in grp if x[0].startswith('星礼')]
 
     # ---------- 写出 ----------
     out = []
