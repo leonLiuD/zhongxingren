@@ -16,14 +16,14 @@ const src = files
 const { AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG,
         SEASON_NOW, SEASON_LINES, SEASON_TIMELINE, SEASON_PASS, STARFEST, SEASON_TIPS, SEASON_LOOP,
         CROPS, PLOTS, CROP_QUALITY, LAYOUTS, FERTS, CARE, FARM_SKILL, FLOWERS, CROSS_RULES,
-        MARKET, MARKET_RULES, FRUIT_TREES,
+        MARKET, MARKET_RULES, FRUIT_TREES, FRUITS, FRUIT_IMG, FRUIT_TIPS,
         OUTFIT_TIERS, OUTFIT_CATS, OUTFIT_SRC, OUTFIT_ITEMS, OUTFIT_SETS, OUTFIT_TIER_COUNT,
         GLENN_TABS, GLENN_SEEDS_CROP, GLENN_SEEDS_FLOWER, GLENN_PICKS, GLENN_RULES,
         LOMART_GROUPS, LOMART_PRICE, LOMART_STARFEST } = vm.runInContext(
   src + '\n;({AV, NEIGHBORS, LEVELS, RECIPES, CREATURES, DISH_IMG, CR_IMG,'
       + 'SEASON_NOW, SEASON_LINES, SEASON_TIMELINE, SEASON_PASS, STARFEST, SEASON_TIPS, SEASON_LOOP,'
       + 'CROPS, PLOTS, CROP_QUALITY, LAYOUTS, FERTS, CARE, FARM_SKILL, FLOWERS, CROSS_RULES,'
-      + 'MARKET, MARKET_RULES, FRUIT_TREES,'
+      + 'MARKET, MARKET_RULES, FRUIT_TREES, FRUITS, FRUIT_IMG, FRUIT_TIPS,'
       + 'OUTFIT_TIERS, OUTFIT_CATS, OUTFIT_SRC, OUTFIT_ITEMS, OUTFIT_SETS, OUTFIT_TIER_COUNT,'
       + 'GLENN_TABS, GLENN_SEEDS_CROP, GLENN_SEEDS_FLOWER, GLENN_PICKS, GLENN_RULES,'
       + 'LOMART_GROUPS, LOMART_PRICE, LOMART_STARFEST});',
@@ -105,6 +105,21 @@ if (CROP_QUALITY.length !== 6) fail('品质档应为 6 档（含焕彩果王）'
 LAYOUTS.forEach((l) => { if (l.rows.join('').length !== 9) fail(`布局示意应为 3×3：${l.name}`); });
 if (FLOWERS.length !== 14) fail(`花系应为 14 个，当前 ${FLOWERS.length}`);
 if (FERTS.length !== 3) fail('肥料应为 3 种');
+
+// 果实
+if (FRUITS.length !== 11) fail(`果实应为 11 种，当前 ${FRUITS.length}`);
+const fseen = new Set();
+FRUITS.forEach((f) => {
+  if (fseen.has(f[0])) fail(`果实重名：${f[0]}`);
+  fseen.add(f[0]);
+  if (!FRUIT_IMG[f[0]]) fail(`果实缺图片映射：${f[0]}`);
+  if (!f[3]) fail(`果实缺用途说明：${f[0]}`);
+});
+Object.entries(FRUIT_IMG).forEach(([name, rel]) => {
+  if (!fs.existsSync(path.join(ROOT, 'assets/xbgd', rel))) fail(`果实图片不存在：${name} -> ${rel}`);
+});
+if (Object.keys(FRUIT_IMG).length !== 14) fail(`果实图片应为 14 张（11 + 3 变异）：${Object.keys(FRUIT_IMG).length}`);
+if (!FRUIT_TIPS.length) fail('果实小贴士为空');
 
 // 服装
 if (OUTFIT_TIERS.map((t) => t[1]).join('') !== '普通优质珍稀特等奇迹') fail('服饰品阶应为 普通/优质/珍稀/特等/奇迹');
