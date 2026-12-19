@@ -107,18 +107,30 @@ if (FLOWERS.length !== 14) fail(`花系应为 14 个，当前 ${FLOWERS.length}`
 if (FERTS.length !== 3) fail('肥料应为 3 种');
 
 // 果实
-if (FRUITS.length !== 11) fail(`果实应为 11 种，当前 ${FRUITS.length}`);
+if (FRUITS.length !== 22) fail(`果实应为 22 种（17 作物 + 5 树果），当前 ${FRUITS.length}`);
 const fseen = new Set();
+let vTotal = 0;
 FRUITS.forEach((f) => {
-  if (fseen.has(f[0])) fail(`果实重名：${f[0]}`);
-  fseen.add(f[0]);
-  if (!FRUIT_IMG[f[0]]) fail(`果实缺图片映射：${f[0]}`);
-  if (!f[3]) fail(`果实缺用途说明：${f[0]}`);
+  const [name, kind, meta, quality, use, vars] = f;
+  if (fseen.has(name)) fail(`果实重名：${name}`);
+  fseen.add(name);
+  if (!FRUIT_IMG[name]) fail(`果实缺图片映射：${name}`);
+  if (!use) fail(`果实缺用途说明：${name}`);
+  if (!['果树', '作物'].includes(kind)) fail(`果实来源异常：${name} -> ${kind}`);
+  if (!Array.isArray(vars)) fail(`果实变异字段异常：${name}`);
+  if (kind === '作物' && vars.length !== 4) fail(`作物应有 4 个焕彩变异：${name} -> ${vars.length}`);
+  if (kind === '果树' && vars.length) fail(`树果不应有焕彩变异：${name}`);
+  vars.forEach((v) => {
+    vTotal += 1;
+    const rel = `fruits/${v[1]}.webp`;
+    if (!fs.existsSync(path.join(ROOT, 'assets/xbgd', rel))) fail(`焕彩果实图片不存在：${v[0]} -> ${rel}`);
+  });
 });
 Object.entries(FRUIT_IMG).forEach(([name, rel]) => {
   if (!fs.existsSync(path.join(ROOT, 'assets/xbgd', rel))) fail(`果实图片不存在：${name} -> ${rel}`);
 });
-if (Object.keys(FRUIT_IMG).length !== 14) fail(`果实图片应为 14 张（11 + 3 变异）：${Object.keys(FRUIT_IMG).length}`);
+if (Object.keys(FRUIT_IMG).length !== 22) fail(`果实基础图应为 22 张：${Object.keys(FRUIT_IMG).length}`);
+if (vTotal !== 68) fail(`焕彩变异应为 68 个，当前 ${vTotal}`);
 if (!FRUIT_TIPS.length) fail('果实小贴士为空');
 
 // 服装

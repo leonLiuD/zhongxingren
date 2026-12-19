@@ -118,35 +118,17 @@ const FRUIT_TREES = [
   ['仙人掌', '仙人掌果', '仙人掌纤维']
 ];
 
-// 全部果实：5 种果树果实 + 6 种果类作物。图片来自 starnook 物品图标（assets/xbgd/fruits/）
-const FRUIT_IMG = {
-  '苹果':'fruits/apple.webp', '李子':'fruits/plum.webp', '芒果':'fruits/mango.webp',
-  '牛油果':'fruits/avocado.webp', '仙人掌果':'fruits/cactus-fruit.webp',
-  '草莓':'fruits/strawberry.webp', '蓝莓':'fruits/blueberry.webp', '百香果':'fruits/passion-fruit.webp',
-  '火龙果':'fruits/dragon-fruit.webp', '甜瓜':'fruits/melon.webp', '菠萝':'fruits/pineapple.webp',
-  '芝粉果王百香果':'fruits/roseate-crown-passion-fruit.webp',
-  '春翠果王百香果':'fruits/jade-crown-passion-fruit.webp',
-  '莲紫果王火龙果':'fruits/lilac-crown-dragon-fruit.webp'
-};
+// 全部果实：17 种作物 + 5 种树果；每种作物另有 4 个焕彩果王颜色变异（68 个）。
+// 图片来自 starnook 物品图标，已下载到 assets/xbgd/fruits/
+const FRUIT_IMG = {"辣椒":"fruits/pepper.webp","水稻":"fruits/rice.webp","小麦":"fruits/wheat.webp","番茄":"fruits/tomato.webp","土豆":"fruits/potato.webp","胡萝卜":"fruits/carrot.webp","菠萝":"fruits/pineapple.webp","玉米":"fruits/corn.webp","甜瓜":"fruits/melon.webp","卷心菜":"fruits/cabbage.webp","茄子":"fruits/eggplant.webp","黄瓜":"fruits/cucumber.webp","草莓":"fruits/strawberry.webp","大蒜":"fruits/garlic.webp","火龙果":"fruits/dragon-fruit.webp","蓝莓":"fruits/blueberry.webp","百香果":"fruits/passion-fruit.webp","苹果":"fruits/apple.webp","李子":"fruits/plum.webp","芒果":"fruits/mango.webp","牛油果":"fruits/avocado.webp","仙人掌果":"fruits/cactus-fruit.webp"};
 
-// [名称, 来源, 品质说明, 用途 / 备注]
-const FRUITS = [
-  ['苹果', '果树 · 苹果树', '固定品质', '4 道菜：禾夏果米酿、禾夏果一杯、梦幻甜瓜莓梦汁 等'],
-  ['李子', '果树 · 李树', '固定品质', '3 道菜：禾夏果米酿、禾夏果一杯、树果一号派对'],
-  ['芒果', '果树 · 芒果树', '固定品质', '4 道菜：塔法果一杯、火龙果芒酪酪、梦幻百香溢满杯 等'],
-  ['牛油果', '果树 · 牛油果树', '固定品质', '2 道菜：塔法果一杯、树果一号派对'],
-  ['仙人掌果', '果树 · 仙人掌', '固定品质', '1 道菜：塔法果一杯'],
-  ['草莓', '果类作物', '6 档品质', '5 道菜：莓莓花乳、草莓奶蛋糕、梦幻甜瓜莓梦汁 等'],
-  ['蓝莓', '果类作物', '6 档品质', '5 道菜：莓果拌拌碗、蓝莓厚乳松饼、梦幻百香溢满杯 等'],
-  ['百香果', '果类作物', '6 档 + 颜色变异', '1 道菜：梦幻百香溢满杯'],
-  ['火龙果', '果类作物', '6 档 + 颜色变异', '3 道菜：莓果拌拌碗、火龙果芒酪酪、梦幻流心火蛋糕'],
-  ['甜瓜', '果类作物', '6 档品质', '5 道菜：甜瓜珍色花茶、禾夏果一杯、花香蜜瓜派 等'],
-  ['菠萝', '果类作物', '6 档品质', '5 道菜：菠萝烩饭、烈火萝萝、菠香煨鱼串 等']
-];
+// [名称, 来源(果树/作物), 详情, 品质, 用途, 焕彩变异 [[颜色名, 文件名 slug], ...]]
+const FRUITS = [["小麦","作物","谷物 · 1 天成熟 · 收 1 茬 · 种子：种田 Lv.2","6 档品质","33 道菜：海鲜大铺面、暖暖阳汤面、乡蔬小麦面 等",[["芝粉","roseate-crown-wheat"],["春翠","jade-crown-wheat"],["湖青","aqua-crown-wheat"],["青云","cerulean-crown-wheat"]]],["辣椒","作物","蔬菜（红） · 1 天成熟 · 收 1 茬 · 种子：Lv.1 送 5 颗","6 档品质","8 道菜：恰卡贝羹、莎莎酱辣卷饼、茄茄擂辣饭 等",[["芝粉","roseate-crown-pepper"],["春翠","jade-crown-pepper"],["莲紫","lilac-crown-pepper"],["蓝霜","frost-crown-pepper"]]],["水稻","作物","谷物 · 1 天成熟 · 收 1 茬 · 种子：Lv.1 送 5 颗","6 档品质","17 道菜：甘蔬米酪、烤米布丁、握鱼大手卷 等",[["芝粉","roseate-crown-rice"],["春翠","jade-crown-rice"],["莲紫","lilac-crown-rice"],["青云","cerulean-crown-rice"]]],["番茄","作物","蔬菜（红） · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.2","6 档品质","11 道菜：汤汁番茄鱼、番茄龙虾汤、番茄烤薯饼 等",[["芝粉","roseate-crown-tomato"],["春翠","jade-crown-tomato"],["瑰黄","amber-crown-tomato"],["紫霓","nebula-crown-tomato"]]],["土豆","作物","蔬菜 · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.3","6 档品质","8 道菜：蔬山土豆泥、番茄烤薯饼、番笋红宋汤 等",[["芝粉","roseate-crown-potato"],["春翠","jade-crown-potato"],["瑰黄","amber-crown-potato"],["紫霓","nebula-crown-potato"]]],["胡萝卜","作物","蔬菜（黄） · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.3","6 档品质","6 道菜：胡萝卜炖肉、烈火萝萝、果蔬沙拉 等",[["春翠","jade-crown-carrot"],["湖青","aqua-crown-carrot"],["莲紫","lilac-crown-carrot"],["黄雾","honeyhaze-crown-carrot"]]],["菠萝","作物","水果 · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.3","6 档品质","5 道菜：菠萝烩饭、烈火萝萝、菠香煨鱼串 等",[["芝粉","roseate-crown-pineapple"],["春翠","jade-crown-pineapple"],["晴蓝","azure-crown-pineapple"],["翠雨","peridot-crown-pineapple"]]],["甜瓜","作物","水果 · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.4","6 档品质","5 道菜：甜瓜珍色花茶、禾夏果一杯、花香蜜瓜派 等",[["芝粉","roseate-crown-melon"],["湖青","aqua-crown-melon"],["莲紫","lilac-crown-melon"],["蓝霜","frost-crown-melon"]]],["玉米","作物","谷物 · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.4","6 档品质","3 道菜：满满大烩菜、果味爆米花、梦幻全家福塔可",[["春翠","jade-crown-corn"],["莲紫","lilac-crown-corn"],["晴蓝","azure-crown-corn"],["青云","cerulean-crown-corn"]]],["卷心菜","作物","蔬菜（绿） · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.5","6 档品质","5 道菜：健康金玉沙拉、无限卷心暖汤锅、外婆菜饭 等",[["芝粉","roseate-crown-cabbage"],["晴蓝","azure-crown-cabbage"],["瑰黄","amber-crown-cabbage"],["黄雾","honeyhaze-crown-cabbage"]]],["茄子","作物","蔬菜 · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.5","6 档品质","4 道菜：茄茄擂辣饭、酥脆茄盒、梦幻茄鲞丸子宴 等",[["春翠","jade-crown-eggplant"],["湖青","aqua-crown-eggplant"],["瑰黄","amber-crown-eggplant"],["炽阳","sunflare-crown-eggplant"]]],["草莓","作物","水果（红） · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.6","6 档品质","5 道菜：莓莓花乳、草莓奶蛋糕、梦幻甜瓜莓梦汁 等",[["莲紫","lilac-crown-strawberry"],["晴蓝","azure-crown-strawberry"],["瑰黄","amber-crown-strawberry"],["蓝霜","frost-crown-strawberry"]]],["黄瓜","作物","蔬菜（绿） · 2 天成熟 · 收 3 茬 · 种子：种田 Lv.6","6 档品质","5 道菜：健康金玉沙拉、果蔬沙拉、田园蔬荟披萨 等",[["芝粉","roseate-crown-cucumber"],["晴蓝","azure-crown-cucumber"],["瑰黄","amber-crown-cucumber"],["炽阳","sunflare-crown-cucumber"]]],["大蒜","作物","蔬菜 · 1 天成熟 · 收 1 茬 · 种子：小岛宝箱","6 档品质","6 道菜：无限卷心暖汤锅、蒜香流心奶面包、梦幻奇迹蒜龙虾 等",[["春翠","jade-crown-garlic"],["湖青","aqua-crown-garlic"],["莲紫","lilac-crown-garlic"],["黄雾","honeyhaze-crown-garlic"]]],["火龙果","作物","水果 · 1 天成熟 · 收 1 茬 · 种子：小岛宝箱","6 档品质","3 道菜：莓果拌拌碗、火龙果芒酪酪、梦幻流心火蛋糕",[["春翠","jade-crown-dragon-fruit"],["莲紫","lilac-crown-dragon-fruit"],["晴蓝","azure-crown-dragon-fruit"],["紫霓","nebula-crown-dragon-fruit"]]],["蓝莓","作物","水果 · 2 天成熟 · 收 3 茬 · 种子：小岛宝箱","6 档品质","5 道菜：莓果拌拌碗、蓝莓厚乳松饼、梦幻百香溢满杯 等",[["湖青","aqua-crown-blueberry"],["莲紫","lilac-crown-blueberry"],["瑰黄","amber-crown-blueberry"],["翠雨","peridot-crown-blueberry"]]],["百香果","作物","水果 · 2 天成熟 · 收 3 茬 · 种子：云果蔬果园","6 档品质","1 道菜：梦幻百香溢满杯",[["芝粉","roseate-crown-passion-fruit"],["春翠","jade-crown-passion-fruit"],["晴蓝","azure-crown-passion-fruit"],["翠雨","peridot-crown-passion-fruit"]]],["苹果","果树","苹果树","固定品质","4 道菜：禾夏果米酿、禾夏果一杯、梦幻甜瓜莓梦汁 等",[]],["李子","果树","李树","固定品质","3 道菜：禾夏果米酿、禾夏果一杯、树果一号派对",[]],["芒果","果树","芒果树","固定品质","4 道菜：塔法果一杯、火龙果芒酪酪、梦幻百香溢满杯 等",[]],["牛油果","果树","牛油果树","固定品质","2 道菜：塔法果一杯、树果一号派对",[]],["仙人掌果","果树","仙人掌","固定品质","1 道菜：塔法果一杯",[]]];
 
 const FRUIT_TIPS = [
-  '果树果实掉下来就是固定品质，不刷品质档；果类作物才吃肥料和布局，能冲到梦幻果王。',
-  '果类作物的「焕彩果王」是颜色变异：百香果有芝粉、春翠两种，火龙果有莲紫一种，图标颜色会变。',
-  '果树结果后树就没了，摘之前先想好这块地接下来种什么；果类作物多数能收 3 茬，火龙果只收 1 茬。',
+  '17 种作物每种都有 4 个焕彩果王颜色变异：芝粉、春翠、湖青、莲紫、晴蓝、青云、瑰黄、黄雾、蓝霜、紫霓、翠雨、炽阳，同一作物换 4 种配色。',
+  '果树果实摘下来就是固定品质，不刷品质档；作物果实才吃肥料和布局，能冲到梦幻果王与焕彩果王。',
+  '作物果实的品质只影响售价和料理品质，不影响能不能吃；焕彩果王与梦幻果王同档，只是配色不同。',
+  '果树结果后树就没了，摘之前先想好这块地接下来种什么；作物多数能收 3 茬，火龙果只收 1 茬。',
   '做菜缺果味时先看「树果一号派对」和「塔法果一杯」，这两道能一次吃掉多种果子。'
 ];

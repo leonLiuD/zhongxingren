@@ -298,7 +298,7 @@ em.q-top{font-style:normal;font-weight:800;color:#ffd36b;text-shadow:0 0 10px rg
 
 /* ===== 果实图鉴 ===== */
 .fthumb{width:34px;height:34px;object-fit:contain;display:block;border-radius:8px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:10px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
 .fcard{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:11px 12px;
   background:linear-gradient(165deg,rgba(26,39,74,.66),rgba(12,19,40,.8))}
 .fcard img{width:64px;height:64px;flex:0 0 64px;object-fit:contain;border-radius:12px;
@@ -308,12 +308,11 @@ em.q-top{font-style:normal;font-weight:800;color:#ffd36b;text-shadow:0 0 10px rg
 .fsrc{font-size:9.5px;font-weight:600;color:#bff8e5;border:1px solid rgba(126,227,193,.32);background:rgba(126,227,193,.08);border-radius:5px;padding:1px 6px}
 .fq{display:inline-block;font-size:10px;color:#e6dcff;border:1px solid rgba(180,148,255,.4);background:rgba(180,148,255,.14);border-radius:5px;padding:1px 6px}
 .fnote{margin:0;font-size:11px;color:var(--muted);line-height:1.65}
-.fvar{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
-.fvhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
-.fvar-t{font-size:12px;font-weight:800;color:var(--gold)}
-.fvar-n{font-size:11px;color:var(--dim)}
-.fgrid.mini{grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}
-.fgrid.mini .fcard img{width:52px;height:52px;flex:0 0 52px}
+.fmeta{margin:0 0 6px;font-size:10.5px;color:var(--dim);line-height:1.6}
+.fvars{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.fvchip{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:#c8b6ff;
+  border:1px solid rgba(180,148,255,.3);background:rgba(180,148,255,.10);border-radius:6px;padding:1px 5px 1px 2px}
+.fvchip img{width:18px;height:18px;object-fit:contain;border:0;background:none;border-radius:0}
 
 /* ===== 服装图鉴 ===== */
 .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
@@ -875,13 +874,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 20px 44px;p
     </div>
 
     <div class="panel" style="margin-top:18px">
-      <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>全部果实 · 11 种 + 3 个焕彩变异</h3>
-      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.8">5 种果树果实 + 6 种果类作物。果树果实摘下来就是固定品质；果类作物走瘦小 → 普通 → 丰硕 → 奇异 → 梦幻果王 → 焕彩果王 六档，颜色变异单独列在下面。</p>
+      <h3><span class="dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></span>全部果实 · 22 种</h3>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.8">17 种作物（小麦、玉米、土豆、番茄、水稻、辣椒、胡萝卜、卷心菜、茄子、黄瓜、大蒜…）+ 5 种树果。作物走瘦小 → 普通 → 丰硕 → 奇异 → 梦幻果王 → 焕彩果王 六档；每种作物另有 4 个焕彩果王颜色变异，共 68 个，小图列在每张卡片下方。</p>
       <div class="fgrid" id="fruit-grid"></div>
-      <div class="fvar">
-        <div class="fvhead"><span class="fvar-t">焕彩果王 · 颜色变异</span><span class="fvar-n">只在果类作物上出现，图标颜色与普通款不同</span></div>
-        <div class="fgrid mini" id="fruit-variants"></div>
-      </div>
       <ul class="tips" id="fruit-tips" style="margin-top:14px"></ul>
     </div>
   </section>
@@ -1335,23 +1330,22 @@ document.getElementById('tree-table').innerHTML = tblHTML(
   r=>[`<img class="fthumb" src="${ASSET(FRUIT_IMG[r[1]])}" alt="${r[1]}">`, r[0], r[1], r[2]]
 );
 
-const fruitCard = (name, src, q, note, mini) => {
-  const [n, kind, quality, use] = [name, src, q, note];
+const fruitCard = (f) => {
+  const [n, kind, meta, quality, use, vars] = f;
   return `<div class="fcard">
     <img src="${ASSET(FRUIT_IMG[n])}" alt="${n}">
     <div class="fbody">
-      <h4>${n}<span class="fsrc">${kind.replace('果树 · ','')}</span></h4>
+      <h4>${n}<span class="fsrc">${kind}</span></h4>
+      <p class="fmeta">${meta}</p>
       <p class="fnote"><span class="fq">${quality}</span></p>
       <p class="fnote">${use}</p>
+      ${vars.length ? `<div class="fvars">${vars.map(v=>
+        `<span class="fvchip" title="${v[0]}果王${n}"><img src="${ASSET('fruits/'+v[1]+'.webp')}" alt="${v[0]}">${v[0]}</span>`
+      ).join('')}</div>` : ''}
     </div>
   </div>`;
 };
-document.getElementById('fruit-grid').innerHTML = FRUITS.map(f=>fruitCard(f[0], f[1], f[2], f[3])).join('');
-document.getElementById('fruit-variants').innerHTML = [
-  ['芝粉果王百香果', '百香果变异', '颜色变异', '芝粉花瓣纹，品质等同梦幻果王'],
-  ['春翠果王百香果', '百香果变异', '颜色变异', '春翠花瓣纹，品质等同梦幻果王'],
-  ['莲紫果王火龙果', '火龙果变异', '颜色变异', '莲紫鳞片，品质等同梦幻果王']
-].map(v=>fruitCard(v[0], v[1], v[2], v[3])).join('');
+document.getElementById('fruit-grid').innerHTML = FRUITS.map(fruitCard).join('');
 document.getElementById('fruit-tips').innerHTML = FRUIT_TIPS.map(t=>`<li>${t}</li>`).join('');
 
 /* =========================================================
