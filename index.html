@@ -1332,13 +1332,13 @@ document.getElementById('market-rules').innerHTML = MARKET_RULES.map(c=>`<li>${c
 document.getElementById('tree-table').innerHTML = tblHTML(
   ['', '树', '果实', '其他掉落'],
   FRUIT_TREES,
-  r=>[`<img class="fthumb" src="${ASSET(FRUIT_IMG[r[1]])}" alt="${r[1]}" loading="lazy">`, r[0], r[1], r[2]]
+  r=>[`<img class="fthumb" src="${ASSET(FRUIT_IMG[r[1]])}" alt="${r[1]}">`, r[0], r[1], r[2]]
 );
 
 const fruitCard = (name, src, q, note, mini) => {
   const [n, kind, quality, use] = [name, src, q, note];
   return `<div class="fcard">
-    <img src="${ASSET(FRUIT_IMG[n])}" alt="${n}" loading="lazy">
+    <img src="${ASSET(FRUIT_IMG[n])}" alt="${n}">
     <div class="fbody">
       <h4>${n}<span class="fsrc">${kind.replace('果树 · ','')}</span></h4>
       <p class="fnote"><span class="fq">${quality}</span></p>
